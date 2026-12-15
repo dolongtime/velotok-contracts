@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RuntimeSlot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entitlement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["AVAILABLE", "ALLOCATING", "BOUND", "ACTIVE", "SUSPENDED", "REVOKED"]
+    },
+    "device_binding_ref": {
+      "type": ["string", "null"]
+    },
+    "account_binding_ref": {
+      "type": ["string", "null"]
+    },
+    "target_ref": {
+      "type": ["string", "null"]
+    },
+    "egress_slot_ref": {
+      "type": ["string", "null"]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "region": {
+      "type": ["string", "null"]
+    }
+  },
+  "required": ["slot_id", "entitlement_id", "status", "generation"]
+}

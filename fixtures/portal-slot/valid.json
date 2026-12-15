@@ -1,0 +1,42 @@
+{
+  "runtime_slots": [
+    {
+      "name": "snapshot ACTIVE is a Slot state, with optional refs and maximum safe generation",
+      "input": {
+        "slot_id": "slot-example-existing",
+        "entitlement_id": "entitlement-example-existing",
+        "status": "ACTIVE",
+        "generation": 9007199254740991,
+        "device_binding_ref": null,
+        "account_binding_ref": "account-ref-example",
+        "target_ref": null,
+        "egress_slot_ref": null,
+        "region": "region-example"
+      }
+    }
+  ],
+  "initial_projection": {
+    "name": "ACTIVE assigned authorization at its inclusive start",
+    "context": {
+      "organization_id": "org-example-a",
+      "now": "2030-01-15T12:00:00Z"
+    },
+    "input": {
+      "organization_id": "org-example-a",
+      "subscription_id": "subscription-example-a",
+      "entitlement_id": "entitlement-example-a",
+      "source": "RUNTIME_SLOT_SUBSCRIPTION",
+      "subscription_state": "ACTIVE",
+      "valid_from": "2030-01-15T12:00:00.000Z",
+      "valid_until": "2030-01-16T12:00:00Z",
+      "slot_id": "slot-example-a",
+      "generation": 1
+    },
+    "expected_output": {
+      "slot_id": "slot-example-a",
+      "entitlement_id": "entitlement-example-a",
+      "status": "AVAILABLE",
+      "generation": 1
+    }
+  }
+}
