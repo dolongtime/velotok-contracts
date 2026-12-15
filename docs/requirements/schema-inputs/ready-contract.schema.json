@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Ready Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "mode",
+    "requirements"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "capability",
+          "required"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "min_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "degraded_allowed": {
+      "type": "boolean"
+    },
+    "policy_generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

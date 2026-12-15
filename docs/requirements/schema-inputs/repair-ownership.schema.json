@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repair Ownership Record",
+  "type": "object",
+  "required": [
+    "resource",
+    "owner",
+    "repair_mode"
+  ],
+  "properties": {
+    "resource": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "repair_mode": {
+      "enum": [
+        "DIRECT_TRANSACTIONAL",
+        "PROJECT_SUPPORTED_FIELD",
+        "ORCHESTRATE_REPLACEMENT",
+        "HUMAN_ACTION",
+        "DIAGNOSE_ONLY",
+        "BLOCK"
+      ]
+    },
+    "verification_required": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

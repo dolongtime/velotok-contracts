@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Endpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "endpoint_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pool_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_allocation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secret_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 2
+    },
+    "state": {
+      "enum": [
+        "PROVISIONING",
+        "AVAILABLE",
+        "BOUND",
+        "DETACHING",
+        "PARKED_GRACE",
+        "COOLDOWN",
+        "VERIFYING",
+        "QUARANTINED",
+        "RETIRED"
+      ]
+    },
+    "observed_public_ip_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "asn": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ]
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "UNKNOWN",
+        "ISP_CLASSIFICATION_DUAL_MATCH",
+        "ISP_CLASSIFICATION_PARTIAL",
+        "HOSTING",
+        "MIXED",
+        "REJECTED"
+      ]
+    },
+    "lease_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cooldown_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quarantine_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_verified_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "endpoint_id",
+    "pool_id",
+    "provider_ref",
+    "secret_ref",
+    "region",
+    "state",
+    "classification"
+  ]
+}

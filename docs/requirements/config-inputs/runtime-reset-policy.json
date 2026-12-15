@@ -1,0 +1,29 @@
+{
+  "operation": "RESET_IN_PLACE",
+  "preserve": [
+    "os",
+    "projects",
+    "approved_toolchain",
+    "project_continuity",
+    "non_velotok_user_data"
+  ],
+  "rebuild": [
+    "runtime_generation",
+    "account_bound_state",
+    "target_cache",
+    "target_config_projection",
+    "skill_mcp_projection",
+    "environment_projection",
+    "network_path_generation",
+    "target_process_graph"
+  ],
+  "requires": [
+    "preflight",
+    "checkpoint",
+    "snapshot",
+    "verify",
+    "repair_receipt",
+    "new_ready_lease"
+  ],
+  "rollback_required": true
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "product_version": "1.4.0",
+  "generation": 1,
+  "windows": {
+    "fixed_application_range": {
+      "start": 1024,
+      "end": 49151,
+      "status": "inherited_confirmed_policy"
+    },
+    "dynamic_ranges": {
+      "tcp_ipv4": {
+        "start": 49152,
+        "end": 65535,
+        "status": "inherited_confirmed_policy"
+      },
+      "tcp_ipv6": {
+        "start": 49152,
+        "end": 65535,
+        "status": "inherited_confirmed_policy"
+      },
+      "udp_ipv4": {
+        "start": 49152,
+        "end": 65535,
+        "status": "inherited_confirmed_policy"
+      },
+      "udp_ipv6": {
+        "start": 49152,
+        "end": 65535,
+        "status": "inherited_confirmed_policy"
+      }
+    },
+    "excluded_ranges_policy": "inventory_and_avoid; never bulk-delete",
+    "known_manual_exclusion": {
+      "start": 50000,
+      "end": 50059,
+      "action": "only precise cleanup after confirming exact user-created exclusion",
+      "status": "inherited_confirmed_boundary"
+    }
+  },
+  "compatibility_profiles": {
+    "v2rayN": {
+      "primary_base": 10801,
+      "fallback_bases": [
+        20801,
+        30801
+      ],
+      "family_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        21
+      ],
+      "primary_ports": [
+        10801,
+        10802,
+        10803,
+        10804,
+        10805,
+        10806,
+        10822
+      ],
+      "fallback_1_ports": [
+        20801,
+        20802,
+        20803,
+        20804,
+        20805,
+        20806,
+        20822
+      ],
+      "fallback_2_ports": [
+        30801,
+        30802,
+        30803,
+        30804,
+        30805,
+        30806,
+        30822
+      ],
+      "config_contract": "UNKNOWN_UNTIL_TARGET_FILE_INSPECTED",
+      "post_write_requirement": "JSON readback + listener PID + executable path + instance verification"
+    }
+  },
+  "ccmfc": {
+    "privileged_control_ipc": "WINDOWS_NAMED_PIPES",
+    "privileged_localhost_http": false,
+    "fixed_loopback_ports": [],
+    "policy": "No new fixed CCMFC TCP/UDP number is frozen in v1.4 without an implementation ADR and collision/exclusion verification."
+  }
+}

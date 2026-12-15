@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "include": [
+    "current_canonical",
+    "schemas",
+    "config",
+    "scripts",
+    "development_rules",
+    "core_history_records",
+    "core_history_snapshots"
+  ],
+  "exclude": [
+    "third_party_reference_source",
+    "sample_source",
+    "reference_archives",
+    "third_party_binaries",
+    "research_source_archives"
+  ],
+  "immutable_history": true
+}

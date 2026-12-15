@@ -1,0 +1,27 @@
+{
+  "mvp_store": [
+    "PostgreSQL18/JSONB",
+    "PostgreSQL FTS",
+    "pgvector when justified",
+    "S3-compatible evidence object store",
+    "Redis/BullMQ"
+  ],
+  "sources": [
+    "Doctor",
+    "Runtime Events",
+    "Compatibility",
+    "Incidents",
+    "Recovery",
+    "Egress Observations",
+    "Support Resolutions",
+    "Product Metrics"
+  ],
+  "forbidden_default_ingest": [
+    "credentials",
+    "oauth_tokens",
+    "private_keys",
+    "customer_source_code",
+    "private_prompts",
+    "customer_files"
+  ]
+}

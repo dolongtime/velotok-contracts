@@ -1,0 +1,115 @@
+{
+  "status": "SPECIFICATION_INPUTS_ONLY_IMPLEMENTATION_NOT_RUN",
+  "source_workstream": {
+    "id": "01-CONTRACTS",
+    "repo": "velotok-contracts",
+    "scope": "Own schemas, events, enums, fixtures, codegen and compatibility-safe contract evolution.",
+    "inputs": [
+      "beta-xray-protocol-baseline.json",
+      "socks5-capability-policy.json",
+      "privacy-guard-policy.json",
+      "recovery-orchestrator-policy.json"
+    ],
+    "accept": [
+      "Schemas meta-validate",
+      "Examples validate",
+      "Breaking changes versioned",
+      "TS/Rust/Go models reproducible"
+    ],
+    "docs": [
+      "231-v1.9-Addendum-E-Protocol-Egress-Privacy-Recovery.md",
+      "233-Static-SOCKS5-Capability-Contract.md",
+      "236-Local-Runtime-Privacy-Guard.md",
+      "237-State-Aware-Recovery-Orchestrator.md",
+      "240-Canonical-Contract-Compiler.md"
+    ],
+    "implementer": "cc",
+    "reviewer": "cx",
+    "status": "SPECIFICATION_READY_IMPLEMENTATION_NOT_RUN"
+  },
+  "documents": [
+    {
+      "requested": "231-v1.9-Addendum-E-Protocol-Egress-Privacy-Recovery.md",
+      "canonical": "231-v1.9-Addendum-D-Protocol-Egress-Privacy-Recovery.md",
+      "path": "documents/231-v1.9-Addendum-D-Protocol-Egress-Privacy-Recovery.md",
+      "status": "RESOLVED_FILENAME"
+    },
+    {
+      "requested": "233-Static-SOCKS5-Capability-Contract.md",
+      "canonical": "233-Static-SOCKS5-Capability-Contract.md",
+      "path": "documents/233-Static-SOCKS5-Capability-Contract.md",
+      "status": "MATCH"
+    },
+    {
+      "requested": "236-Local-Runtime-Privacy-Guard.md",
+      "canonical": "236-Local-Runtime-Privacy-Guard.md",
+      "path": "documents/236-Local-Runtime-Privacy-Guard.md",
+      "status": "MATCH"
+    },
+    {
+      "requested": "237-State-Aware-Recovery-Orchestrator.md",
+      "canonical": "237-State-Aware-Recovery-Orchestrator.md",
+      "path": "documents/237-State-Aware-Recovery-Orchestrator.md",
+      "status": "MATCH"
+    },
+    {
+      "requested": "240-Canonical-Contract-Compiler.md",
+      "canonical": "240-Canonical-Contract-Compiler.md",
+      "path": "documents/240-Canonical-Contract-Compiler.md",
+      "status": "MATCH"
+    }
+  ],
+  "inputs": [
+    {
+      "requested": "beta-xray-protocol-baseline.json",
+      "canonical": "config/beta-xray-protocol-baseline.json",
+      "path": "inputs/beta-xray-protocol-baseline.json"
+    },
+    {
+      "requested": "socks5-capability-policy.json",
+      "canonical": "config/socks5-capability-policy.json",
+      "path": "inputs/socks5-capability-policy.json"
+    },
+    {
+      "requested": "privacy-guard-policy.json",
+      "canonical": "config/privacy-guard-policy.json",
+      "path": "inputs/privacy-guard-policy.json"
+    },
+    {
+      "requested": "recovery-orchestrator-policy.json",
+      "canonical": "config/recovery-orchestrator-policy.json",
+      "path": "inputs/recovery-orchestrator-policy.json"
+    }
+  ],
+  "additional_documents": [
+    "documents/00-README.md",
+    "documents/148-Development-Program-Four-Repo-Agent-Boundaries.md",
+    "documents/150-Shared-Contracts-Codegen-and-Change-Control.md",
+    "documents/185-Development-Control-Plane-Omnigent-and-Worktree-Model.md",
+    "documents/186-Fixed-Agent-Roles-CC-Implementer-CX-Reviewer.md",
+    "documents/187-MacBook-Pro-Development-Control-Environment.md",
+    "documents/188-Windows-Physical-Test-Machine-Acceptance.md",
+    "documents/242-Parallel-Development-Workstreams-and-Package-Boundaries.md",
+    "documents/243-Eight-Week-Parallel-Execution-Matrix.md",
+    "documents/244-Integration-Gates-and-Cross-Repo-Change-Control.md",
+    "documents/248-v1.9-Addendum-E-Runtime-Lease-Reset-VM-Bridge.md",
+    "documents/249-Runtime-Ready-Lease-and-Revocation.md",
+    "documents/250-Fast-Runtime-Reset.md",
+    "documents/251-Clean-Runtime-Rebuild.md",
+    "documents/252-Isolated-VM-Runtime-P2-and-When-to-Use.md",
+    "documents/253-Host-Capability-Bridge-and-Permission-Boundaries.md",
+    "documents/254-Virtualization-and-Proxy-Bypass-Regression-Corpus.md",
+    "documents/255-Project-Filesystem-Isolation-and-Worktree-Guard.md",
+    "documents/256-Runtime-Mode-Selection-Matrix.md",
+    "documents/257-Local-VM-Runtime-Reference-Patterns.md",
+    "documents/258-v1.9-Addendum-E-Architecture-Decisions.md",
+    "documents/259-v1.9-Addendum-E-Backlog-and-Release-Acceptance.md",
+    "documents/260-v1.9-Addendum-E-Build-Verification.md"
+  ],
+  "orchestrator_overlay": "Orca",
+  "notes": [
+    "Original role pack is unchanged.",
+    "Filename correction does not rename an Addendum D document to E.",
+    "Cross-repository live contracts require a reviewed velotok-contracts revision."
+  ]
+}

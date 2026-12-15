@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Bandwidth Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "down_mbps": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "up_mbps": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "burst_mbps": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "enforcement_owner": {
+      "enum": [
+        "XBOARD_NODE",
+        "RELAY_ENFORCER",
+        "CUSTOM"
+      ]
+    },
+    "server_side_required": {
+      "const": true
+    }
+  },
+  "required": [
+    "policy_id",
+    "down_mbps",
+    "up_mbps",
+    "enforcement_owner",
+    "server_side_required"
+  ]
+}

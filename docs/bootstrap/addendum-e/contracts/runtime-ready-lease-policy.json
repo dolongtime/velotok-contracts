@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mode": "generation_bound_lease",
+  "default_status": "RECHECK_REQUIRED",
+  "bound_generations": [
+    "device",
+    "target_runtime",
+    "config_projection",
+    "credential",
+    "environment_profile",
+    "network_path",
+    "egress",
+    "project_binding"
+  ],
+  "revoke_on_material_change": true,
+  "stale_is_pass": false,
+  "issue_only_after_ready_contract": true
+}

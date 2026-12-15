@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "subscription_id",
+    "plan_id",
+    "billing_cycle",
+    "state",
+    "slot_capacity"
+  ],
+  "properties": {
+    "subscription_id": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "billing_cycle": {
+      "enum": [
+        "MONTHLY",
+        "ANNUAL"
+      ]
+    },
+    "state": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "PAST_DUE",
+        "GRACE",
+        "CANCELED",
+        "EXPIRED"
+      ]
+    },
+    "slot_capacity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "starts_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "renews_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ends_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

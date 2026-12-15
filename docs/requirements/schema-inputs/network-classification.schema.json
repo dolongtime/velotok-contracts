@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Network Classification",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "endpoint_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "UNKNOWN",
+        "DUAL_MATCH",
+        "PARTIAL",
+        "HOSTING",
+        "MIXED",
+        "REJECTED"
+      ]
+    },
+    "asn_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "company_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "asn_org": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNKNOWN"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "endpoint_ref",
+    "state",
+    "sources",
+    "observed_at",
+    "confidence",
+    "evidence_refs"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Network Protection Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "RUNTIME_PROCESS",
+        "FULL_DEVICE"
+      ]
+    },
+    "fail_closed": {
+      "const": true
+    },
+    "egress_binding_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "emergency_recovery_enabled": {
+      "type": "boolean"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "profile_id",
+    "mode",
+    "fail_closed",
+    "egress_binding_ref",
+    "emergency_recovery_enabled",
+    "generation"
+  ]
+}

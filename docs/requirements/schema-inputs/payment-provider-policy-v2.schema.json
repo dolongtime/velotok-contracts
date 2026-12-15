@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Payment Provider Policy v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "provider_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "merchant_entity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "NEEDS_HUMAN",
+        "APPROVED",
+        "BLOCKED",
+        "SUSPENDED"
+      ]
+    },
+    "approved_product_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "embedded_managed_egress": {
+      "type": "boolean"
+    },
+    "standalone_proxy_credentials": {
+      "const": false
+    },
+    "customer_can_export_upstream_credentials": {
+      "const": false
+    },
+    "approval_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_reviewed_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "provider_id",
+    "merchant_entity",
+    "status",
+    "approved_product_classes",
+    "embedded_managed_egress",
+    "standalone_proxy_credentials",
+    "customer_can_export_upstream_credentials",
+    "last_reviewed_at"
+  ]
+}

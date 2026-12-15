@@ -1,0 +1,77 @@
+{
+  "version": "1.9.0",
+  "records": [
+    {
+      "resource": "Windows Core Service",
+      "owner": "VeloTok Desktop",
+      "repair_mode": "DIRECT_TRANSACTIONAL",
+      "verification_required": true,
+      "notes": [
+        "Service lifecycle is VeloTok-owned."
+      ]
+    },
+    {
+      "resource": "WFP protected-path policy",
+      "owner": "VeloTok Desktop",
+      "repair_mode": "DIRECT_TRANSACTIONAL",
+      "verification_required": true,
+      "notes": [
+        "No silent fallback."
+      ]
+    },
+    {
+      "resource": "Xray client configuration",
+      "owner": "VeloTok Desktop",
+      "repair_mode": "DIRECT_TRANSACTIONAL",
+      "verification_required": true,
+      "notes": [
+        "Regenerate from canonical projection."
+      ]
+    },
+    {
+      "resource": "DNS managed path",
+      "owner": "VeloTok Desktop",
+      "repair_mode": "DIRECT_TRANSACTIONAL",
+      "verification_required": true,
+      "notes": [
+        "Re-detect effective resolution path."
+      ]
+    },
+    {
+      "resource": "WebRTC/STUN egress path",
+      "owner": "VeloTok Desktop",
+      "repair_mode": "DIRECT_TRANSACTIONAL",
+      "verification_required": true,
+      "notes": [
+        "Enforce owned network path; do not claim app-level semantics not observed."
+      ]
+    },
+    {
+      "resource": "Static ISP ASN/Company attribute",
+      "owner": "Upstream Egress Endpoint",
+      "repair_mode": "ORCHESTRATE_REPLACEMENT",
+      "verification_required": true,
+      "notes": [
+        "Cannot rewrite an IP ASN locally; choose/replace endpoint."
+      ]
+    },
+    {
+      "resource": "Official target authentication",
+      "owner": "User/Target Provider",
+      "repair_mode": "HUMAN_ACTION",
+      "verification_required": true,
+      "notes": [
+        "Launch official auth and verify observed result."
+      ]
+    },
+    {
+      "resource": "Provider-wide outage",
+      "owner": "External Provider",
+      "repair_mode": "DIAGNOSE_ONLY",
+      "verification_required": true,
+      "notes": [
+        "Attribute/block/retry; local repair cannot restore provider."
+      ]
+    }
+  ]
+}

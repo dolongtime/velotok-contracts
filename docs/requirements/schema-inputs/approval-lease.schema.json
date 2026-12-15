@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Approval Lease",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_id",
+    "action",
+    "resource_scope",
+    "approved_by",
+    "created_at",
+    "valid_until",
+    "max_uses",
+    "consumed_uses",
+    "state"
+  ],
+  "properties": {
+    "approval_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "resource_scope": {},
+    "project_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "account_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "max_uses": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "consumed_uses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expected_generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "risk_summary_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policy_generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "ACTIVE",
+        "CONSUMED",
+        "EXPIRED",
+        "REVOKED"
+      ]
+    }
+  }
+}

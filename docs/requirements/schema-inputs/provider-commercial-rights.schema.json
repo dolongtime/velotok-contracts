@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "provider",
+    "architecture_status",
+    "contract_interpretation"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "architecture_status": {
+      "enum": [
+        "RAW_RESALE",
+        "NOT_RAW_RESALE",
+        "UNKNOWN"
+      ]
+    },
+    "contract_interpretation": {
+      "enum": [
+        "APPROVED",
+        "PROHIBITED",
+        "UNRESOLVED"
+      ]
+    },
+    "single_source_ip_alignment": {
+      "type": "boolean"
+    },
+    "raw_credentials_to_customer": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

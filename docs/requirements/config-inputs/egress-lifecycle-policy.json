@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "policies": {
+    "egress-lifecycle-standard-v1": {
+      "policy_id": "egress-lifecycle-standard-v1",
+      "payment_grace_hours": 24,
+      "clean_cooldown_hours": 12,
+      "suspect_quarantine_hours": 72,
+      "warm_spare_ratio": 0.12,
+      "warm_spare_min": 2,
+      "renew_before_expiry_hours": 72
+    },
+    "region-standard-v1": {
+      "policy_id": "region-standard-v1",
+      "cooldown_hours": 72,
+      "rolling_window_days": 30,
+      "max_successful_changes": 3,
+      "preserve_old_endpoint": false,
+      "affinity_hint": true
+    },
+    "replacement-standard-v1": {
+      "first_activation_window_hours": 24,
+      "first_activation_count": 1,
+      "manual_same_region_cooldown_days": 30,
+      "fulfillment_failure_free": true
+    },
+    "device-standard-v1": {
+      "policy_id": "device-standard-v1",
+      "slot_device_ratio": 1,
+      "max_active_leases_per_slot": 1,
+      "same_account_default_concurrency": 1,
+      "physical_device_required": true,
+      "vm_allowed": false,
+      "lan_forwarding_allowed": false,
+      "self_service_rebind_cooldown_hours": 24
+    }
+  }
+}

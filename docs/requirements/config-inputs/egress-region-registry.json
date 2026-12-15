@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "US",
+      "name": "United States",
+      "enabled": true,
+      "customer_selectable": true
+    },
+    {
+      "id": "CA",
+      "name": "Canada",
+      "enabled": true,
+      "customer_selectable": true
+    },
+    {
+      "id": "PK",
+      "name": "Pakistan",
+      "enabled": true,
+      "customer_selectable": true
+    },
+    {
+      "id": "ID",
+      "name": "Indonesia",
+      "enabled": true,
+      "customer_selectable": true
+    },
+    {
+      "id": "PH",
+      "name": "Philippines",
+      "enabled": true,
+      "customer_selectable": true
+    }
+  ],
+  "semantics": "Region selection constrains managed egress allocation; it does not represent legal residency or service eligibility."
+}

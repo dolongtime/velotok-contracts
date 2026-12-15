@@ -1,0 +1,22 @@
+{
+  "version": "1.9.0",
+  "fields": [
+    {
+      "field": "TIMEZONE",
+      "default_blocking": false
+    },
+    {
+      "field": "LOCALE",
+      "default_blocking": false
+    },
+    {
+      "field": "REGION",
+      "default_blocking": false
+    },
+    {
+      "field": "TARGET_LANGUAGE",
+      "default_blocking": false
+    }
+  ],
+  "rule": "Target adapter/policy may elevate a mismatch to blocking; observation must remain distinct from inference."
+}

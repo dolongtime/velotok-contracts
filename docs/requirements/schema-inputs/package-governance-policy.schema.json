@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:package-governance-policy",
+  "type": "object",
+  "required": [
+    "include",
+    "exclude",
+    "immutable_history"
+  ],
+  "properties": {
+    "include": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "immutable_history": {
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}

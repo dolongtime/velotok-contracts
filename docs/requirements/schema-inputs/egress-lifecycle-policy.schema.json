@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Lifecycle Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payment_grace_hours": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "clean_cooldown_hours": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "suspect_quarantine_hours": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warm_spare_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warm_spare_min": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "renew_before_expiry_hours": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "policy_id",
+    "payment_grace_hours",
+    "clean_cooldown_hours",
+    "suspect_quarantine_hours",
+    "warm_spare_ratio",
+    "warm_spare_min",
+    "renew_before_expiry_hours"
+  ]
+}

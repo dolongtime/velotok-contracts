@@ -1,0 +1,104 @@
+{
+  "version": 2,
+  "status": "PROPOSED_FOR_MARKET_VALIDATION",
+  "plans": [
+    {
+      "name": "Personal",
+      "runtime_slots": 1,
+      "registered_devices": 1,
+      "plan_id": "personal",
+      "billing_cycles": [
+        "MONTHLY",
+        "ANNUAL"
+      ],
+      "allowed_regions": [
+        "US",
+        "CA",
+        "PK",
+        "ID",
+        "PH"
+      ],
+      "managed_egress": true,
+      "enterprise_custom": false,
+      "slot_device_ratio": 1,
+      "device_policy_ref": "device-standard-v1",
+      "region_transition_policy_ref": "region-standard-v1",
+      "egress_lifecycle_policy_ref": "egress-lifecycle-standard-v1",
+      "bandwidth_policy_ref": "bandwidth-personal-v1"
+    },
+    {
+      "name": "Builder",
+      "runtime_slots": 3,
+      "registered_devices": 3,
+      "plan_id": "builder",
+      "billing_cycles": [
+        "MONTHLY",
+        "ANNUAL"
+      ],
+      "allowed_regions": [
+        "US",
+        "CA",
+        "PK",
+        "ID",
+        "PH"
+      ],
+      "managed_egress": true,
+      "enterprise_custom": false,
+      "slot_device_ratio": 1,
+      "device_policy_ref": "device-standard-v1",
+      "region_transition_policy_ref": "region-standard-v1",
+      "egress_lifecycle_policy_ref": "egress-lifecycle-standard-v1",
+      "bandwidth_policy_ref": "bandwidth-builder-v1"
+    },
+    {
+      "name": "Studio",
+      "runtime_slots": 5,
+      "registered_devices": 5,
+      "plan_id": "studio",
+      "billing_cycles": [
+        "MONTHLY",
+        "ANNUAL"
+      ],
+      "allowed_regions": [
+        "US",
+        "CA",
+        "PK",
+        "ID",
+        "PH"
+      ],
+      "managed_egress": true,
+      "enterprise_custom": false,
+      "slot_device_ratio": 1,
+      "device_policy_ref": "device-standard-v1",
+      "region_transition_policy_ref": "region-standard-v1",
+      "egress_lifecycle_policy_ref": "egress-lifecycle-standard-v1",
+      "bandwidth_policy_ref": "bandwidth-studio-v1"
+    },
+    {
+      "name": "Enterprise",
+      "runtime_slots": "CUSTOM",
+      "registered_devices": "CUSTOM",
+      "plan_id": "enterprise",
+      "billing_cycles": [
+        "MONTHLY",
+        "ANNUAL"
+      ],
+      "allowed_regions": [
+        "US",
+        "CA",
+        "PK",
+        "ID",
+        "PH"
+      ],
+      "managed_egress": true,
+      "enterprise_custom": true,
+      "slot_device_ratio": 1,
+      "device_policy_ref": "device-enterprise-custom",
+      "region_transition_policy_ref": "region-enterprise-custom",
+      "egress_lifecycle_policy_ref": "egress-lifecycle-standard-v1",
+      "bandwidth_policy_ref": "bandwidth-enterprise-v1"
+    }
+  ],
+  "annual_pricing_target": "approximately 10x monthly; validate before launch",
+  "device_semantics": "For standard plans, 1 Runtime Slot = 1 Enrolled Device = 1 Active Protected Runtime."
+}

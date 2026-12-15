@@ -1,0 +1,317 @@
+project: CCMFC
+version: 1.9.0
+invariants:
+- id: INV-001
+  rule: Protected public traffic must not silently fall back to physical Direct.
+- id: INV-002
+  rule: Only one data-plane engine may own active TUN/route lifecycle at a time.
+- id: INV-003
+  rule: Unknown evidence must never become VERIFIED.
+- id: INV-004
+  rule: Only the Persistence Owner writes the authoritative database.
+- id: INV-005
+  rule: Only Enforcer-owned semantic adapters mutate privileged managed state.
+- id: INV-006
+  rule: Plaintext subscription credentials and application secrets must not enter
+    ordinary evidence.
+- id: INV-007
+  rule: Cross-region fallback requires explicit user policy.
+- id: INV-008
+  rule: Pinned-node failure must not silently select another node.
+- id: INV-009
+  rule: Unsupported UDP on a protected route must not fall back to Direct.
+- id: INV-010
+  rule: Stale-epoch privileged actions are rejected.
+- id: INV-011
+  rule: Required enforcement failure invalidates PROTECTED.
+- id: INV-012
+  rule: Loopback/port alone is never a trust identity.
+- id: INV-013
+  rule: Account identity switch must detach the old identity before the new identity
+    becomes READY.
+- id: INV-014
+  rule: Account-private state must never become project-shared state by default.
+- id: INV-015
+  rule: Service restriction or quota must not trigger automatic account rotation.
+- id: INV-016
+  rule: Community-source nodes must not silently enter the official pool.
+- id: INV-017
+  rule: Bulk candidate failure without a healthy positive control must not mass-penalize
+    node health.
+- id: INV-018
+  rule: Failed generation activation must preserve the previous verified generation.
+- id: INV-019
+  rule: Desired, applied and observed runtime state must remain distinguishable.
+- id: INV-020
+  rule: A configuration write alone must never establish VERIFIED runtime state.
+- id: INV-021
+  rule: Automated cleanup may remove only resources whose CCMFC ownership is proven.
+- id: INV-022
+  rule: Recovery must capture current recoverable state before destructive restore
+    when technically possible.
+- id: INV-023
+  rule: Unknown foreign lock protocol versions must not be treated as compatible.
+- id: INV-024
+  rule: Foreign target locks must not be held for the full long-running runtime transition.
+- id: INV-025
+  rule: Credential health verdicts are scoped to a credential generation.
+- id: INV-026
+  rule: Project Runtime Library definitions must not embed replayable account credentials
+    by default.
+- id: INV-027
+  rule: Unsupported target capabilities must not be reported as PASS.
+- id: INV-028
+  rule: Parallel runtimes must not perform uncontrolled concurrent mutation of the
+    same worktree.
+- id: INV-029
+  rule: Loopback listener address and port alone never prove target process ownership.
+- id: INV-030
+  rule: Static application ports must not be allocated from the configured OS dynamic
+    range.
+- id: INV-031
+  rule: Excluded port ranges must be inventoried and avoided; bulk deletion is prohibited.
+- id: INV-032
+  rule: Privileged CCMFC control APIs must not be exposed as an unauthenticated localhost
+    Web API.
+- id: INV-033
+  rule: Preview and commit must not use divergent business semantics.
+- id: INV-034
+  rule: A new credential generation must not inherit a previous generation dead-token
+    verdict without fresh evidence.
+- id: INV-035
+  rule: An unresolved recovery marker blocks READY.
+- id: INV-036
+  rule: Unstructured UI or terminal prose must not override a matching authoritative
+    typed runtime event.
+- id: INV-037
+  rule: Facts, inferences, hypotheses and recommendations must remain semantically
+    distinguishable.
+- id: INV-038
+  rule: Missing evidence with a known reason must not be collapsed into an ambiguous
+    null.
+- id: INV-039
+  rule: READY requires the applicable Ready Contract and current evidence.
+- id: INV-040
+  rule: Required capability failure must not be downgraded to DEGRADED when policy
+    requires that capability.
+- id: INV-041
+  rule: Derived artifacts with changed source hashes/generations must be marked STALE
+    until regenerated and re-approved where required.
+- id: INV-042
+  rule: High-risk Approval Leases must be scoped, expiring, usage-bounded and replay-resistant.
+- id: INV-043
+  rule: Automatic recovery must be bounded by Recovery Budget and known-safe recipes.
+- id: INV-044
+  rule: A failed probe is evidence and must undergo attribution before it becomes
+    a final health verdict.
+- id: INV-045
+  rule: Support for an unknown target/version must not be inferred from an older parity
+    result.
+- id: INV-046
+  rule: Worker evidence from a stale workspace/commit must not be treated as current
+    project evidence.
+- id: INV-047
+  rule: Project context must not silently import instructions from outside the project
+    trust boundary.
+- id: INV-048
+  rule: Unsigned or expired remote policy must not mutate privileged managed state.
+- id: INV-049
+  rule: Generated high-risk configuration is not equivalent to approved active configuration.
+- id: INV-050
+  rule: Platform anti-abuse/risk-control hypotheses must not be represented as verified
+    product facts without independent evidence.
+- id: INV-051
+  rule: Portal is the sole authoritative owner of commercial entitlement; XBoard and
+    NewAPI are fulfillment adapters.
+- id: INV-052
+  rule: Upstream SOCKS5 credentials must not be exposed to the Desktop as reusable
+    standalone credentials.
+- id: INV-053
+  rule: An egress resource may be pool-assigned initially, but an active Runtime Slot
+    Generation must not randomize public egress per request.
+- id: INV-054
+  rule: IP/country-changing egress failover must not occur silently; it requires a
+    new generation and fresh verification.
+- id: INV-055
+  rule: Full Device Protection, when active, must fail closed if the approved data
+    plane is unavailable.
+- id: INV-056
+  rule: Emergency network recovery requires explicit privileged human action and must
+    restore a known prior generation rather than blindly delete controls.
+- id: INV-057
+  rule: Manual or third-party mutation of managed protected state must become observable
+    drift; it must not be silently accepted as protected.
+- id: INV-058
+  rule: Remote usage or health probing should prefer passive evidence and adaptive/on-demand
+    queries over fixed high-frequency polling unless a requirement justifies it.
+- id: INV-059
+  rule: Target client versions without current compatibility evidence must not enter
+    Managed READY.
+- id: INV-060
+  rule: Commercial product naming must not be used to conceal material Managed Egress
+    or AI fulfillment capabilities from providers or contracts.
+- id: INV-061
+  rule: CCMFC must not automate third-party provider guardrail jailbreaking, attestation
+    forgery, quota bypass or access-control circumvention.
+- id: INV-062
+  rule: NewAPI provider balances and XBoard user plans must not become customer commercial
+    source of truth.
+- id: INV-063
+  rule: A Runtime Slot, Device Enrollment, Account Binding and Egress Slot are distinct
+    resources and must not be collapsed into one provider-specific user object.
+- id: INV-064
+  rule: Raw customer account credentials remain in the appropriate local/secure credential
+    owner and must not be copied into Portal entitlement payloads.
+- id: INV-065
+  rule: Hard customer-facing traffic or feature limits must be disclosed; internal
+    cost controls must not silently change purchased entitlement semantics.
+- id: INV-066
+  rule: A standard Runtime Slot maps to exactly one enrolled device and one active
+    protected runtime lease.
+- id: INV-067
+  rule: An active egress binding must remain sticky; request/session-level random
+    or round-robin public IP rotation is prohibited.
+- id: INV-068
+  rule: A released egress endpoint must complete its configured cooldown or quarantine
+    and verification before reuse.
+- id: INV-069
+  rule: Standard region changes must be policy-bounded; historical country IPs are
+    not implicitly reserved.
+- id: INV-070
+  rule: The first-activation discretionary replacement entitlement is single-use and
+    must not be consumed by failed candidate allocation or system fulfillment failures.
+- id: INV-071
+  rule: Third-party IP reputation/classification is external observation and must
+    not become sole Canonical health truth.
+- id: INV-072
+  rule: Device, bandwidth and concurrent runtime limits must be enforced server-side;
+    client-side state cannot grant additional entitlement.
+- id: INV-073
+  rule: Managed Runtime networking is not a LAN gateway; strict policy must detect/block
+    unauthorized forwarding or sharing within the supported trust boundary.
+- id: INV-074
+  rule: A provider endpoint used for persistent fixed-IP service must prove same-IP
+    renewal or it is not eligible for long-lived stable binding.
+- id: INV-075
+  rule: Raw egress provider API keys and endpoint credentials must remain server-side
+    and referenced by secret handles.
+- id: INV-076
+  rule: Local administrator/root/hypervisor authority is outside an absolute client-side
+    trust guarantee; tampering must cause evidence and Managed READY revocation rather
+    than a false impossibility claim.
+- id: INV-077
+  rule: A repair may directly mutate only state whose VeloTok ownership is proven;
+    non-owned requirements must use diagnosis, orchestration, replacement, user action
+    or BLOCKED.
+- id: INV-078
+  rule: Every mutating repair must be followed by independent re-detection before
+    the repaired condition can become PASS or READY evidence.
+- id: INV-079
+  rule: The Desktop primary surface must derive its Next Action from authoritative
+    runtime state; UI convenience must not override the Ready Contract.
+- id: INV-080
+  rule: Timezone, locale, region and target language observations must remain explicit
+    Runtime Environment Consistency data and must not be represented as identity or
+    security proof they cannot establish.
+- id: INV-081
+  rule: A shared host/network baseline may be reused across targets only within freshness/scope
+    policy; READY for one target must never imply READY for another target.
+- id: INV-082
+  rule: The Windows v1 production critical path must not require customer-managed
+    third-party proxy-client rules.
+- id: INV-083
+  rule: An ASN or Company classification requirement must be satisfied by verified
+    egress endpoint selection/replacement, not by locally spoofing the upstream network
+    identity.
+- id: INV-084
+  rule: Mac development environment observations do not satisfy Windows privileged-network
+    production acceptance.
+- id: INV-085
+  rule: Paid-beta WFP, reboot persistence, Emergency Recovery, installer/update rollback
+    and device-binding acceptance requires evidence from a supported Windows physical
+    test machine.
+- id: INV-086
+  rule: For the v1.9 paid-beta sprint, CC is the fixed implementer and CX
+    the fixed reviewer across all four repositories unless an explicit ADR changes
+    the workflow.
+- id: INV-087
+  rule: Schedule pressure must be resolved through scope trade; WFP Fail-Closed, Emergency
+    Recovery, Compatibility Lock, Device Lease, Doctor/Re-Detect or rollback integrity
+    must not be removed to meet the eight-week target.
+- id: INV-088
+  rule: A reference implementation may contribute requirements and regression cases
+    but must not silently become a runtime dependency or trust authority.
+- id: INV-089
+  rule: The product promise Before an agent runs, prove its environment is READY is
+    implemented by target-specific Ready Contracts and current evidence, not by marketing/UI
+    state alone.
+
+# v1.9 Addendum B
+- id: INV-090
+  statement: Conversation memory and model output are not canonical runtime facts.
+- id: INV-091
+  statement: Support knowledge may become verified operational knowledge only with evidence-backed verification.
+- id: INV-092
+  statement: Unknown endpoint security products are UNVERIFIED, never silently SUPPORTED.
+- id: INV-093
+  statement: VeloTok must not disable antivirus, EDR, firewall, or enterprise security policy to achieve READY.
+- id: INV-094
+  statement: VeloTok may mutate or delete only VeloTok-owned WFP/security state.
+- id: INV-095
+  statement: Full-device enforcement activates only after installer security preflight and rollback readiness.
+- id: INV-096
+  statement: Endpoint compatibility claims are scoped to explicit Windows/VeloTok/Xray/security-product versions and become stale after material change.
+
+# v1.9 Addendum D
+- id: INV-097
+  statement: Every beta US relay uses one approved Xray-core generation exposing VLESS+XHTTP, VLESS+REALITY and Xray-native Hysteria2 lanes.
+- id: INV-098
+  statement: Paid-beta Static SOCKS5 endpoints must prove CONNECT and UDP ASSOCIATE capabilities; the string SOCKS5 alone is insufficient evidence.
+- id: INV-099
+  statement: TCP and UDP probes for one active egress binding must observe the same fixed public IP before the binding can become READY.
+- id: INV-100
+  statement: A transport-lane transition must not change Egress Generation when the existing Static ISP endpoint remains healthy.
+- id: INV-101
+  statement: Managed path loss blocks target egress before recovery probing; silent fail-open is forbidden.
+- id: INV-102
+  statement: VeloTok-owned AI requests must pass Local Runtime Privacy Guard before leaving the device.
+- id: INV-103
+  statement: Privacy Guard failure is fail-closed for protected payloads; raw protected data must not be sent as fallback.
+- id: INV-104
+  statement: SecretRef resolution occurs only at an allowlisted local/tool boundary and does not make the raw secret model-visible by default.
+- id: INV-105
+  statement: Unknown benchmark fields remain UNKNOWN/UNAVAILABLE; unsupported measurements must never be fabricated as zero.
+- id: INV-106
+  statement: Recovery truth is VeloTok Canonical state plus observed evidence, not XBoard/Provider state alone.
+- id: INV-107
+  statement: Unknown mutated runtime state blocks automatic repair and requires human recovery review.
+- id: INV-108
+  statement: Addendum D delivery workstreams do not create additional product repositories beyond the frozen four-repository program.
+- id: INV-109
+  statement: Privileged helpers and runtime components require checksum/signature verification against an approved component manifest before execution.
+
+# v1.9 Addendum E
+- id: INV-110
+  statement: READY is a generation-bound lease; material generation changes revoke prior readiness and require Re-Detect.
+- id: INV-111
+  statement: A stale or revoked Ready Lease must never remain visually or operationally READY.
+- id: INV-112
+  statement: Fast Runtime Reset preserves project source and non-VeloTok user data by default.
+- id: INV-113
+  statement: Clean Runtime Rebuild creates and verifies a new generation before retiring the previous known-good generation.
+- id: INV-114
+  statement: Native reset/rebuild does not claim physical hardware identity replacement or hardware spoofing.
+- id: INV-115
+  statement: ISOLATED_VM_RUNTIME is optional P2 and must not become a paid-beta dependency without a new approved ADR.
+- id: INV-116
+  statement: Host capability bridges are default-deny, least-privilege, scoped, revocable and auditable.
+- id: INV-117
+  statement: Full Device Protection claims require regression evidence covering virtualization, proxy-process and virtual-network bypass paths.
+- id: INV-118
+  statement: A writable shared project path is not evidence of filesystem isolation; Worktree Guard/project ownership remains independent.
+- id: INV-119
+  statement: Reset/rebuild may delete only resources proven VeloTok-owned by ownership manifest or equivalent canonical evidence.
+- id: INV-120
+  statement: VM or external-harness integration must reuse the canonical Ready Contract, Privacy Guard, Egress, Evidence and Recovery models.
+- id: INV-121
+  statement: Schedule pressure must not move ISOLATED_VM_RUNTIME into the eight-week paid-beta critical path.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:benchmark-evidence",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "unknown_instead_of_fabrication",
+    "packet_loss_requires_controlled_udp_echo"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "unknown_instead_of_fabrication": {
+      "const": true
+    },
+    "packet_loss_requires_controlled_udp_echo": {
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}

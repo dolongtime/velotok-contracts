@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "observed_at",
+    "observation_class",
+    "provenance"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "tenant_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observation_class": {
+      "enum": [
+        "DIRECT_OBSERVATION",
+        "TARGET_REPORTED",
+        "DERIVED_INFERENCE",
+        "EXTERNAL_CLAIM"
+      ]
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNKNOWN"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

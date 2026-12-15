@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "tool",
+    "query"
+  ],
+  "properties": {
+    "tool": {
+      "enum": [
+        "runtime.search",
+        "compatibility.search",
+        "incident.search",
+        "recovery.search",
+        "egress.health",
+        "support.search",
+        "project.search"
+      ]
+    },
+    "query": {
+      "type": "string"
+    },
+    "tenant_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}

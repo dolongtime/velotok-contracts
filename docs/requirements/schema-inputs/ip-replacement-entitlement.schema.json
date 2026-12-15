@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC IP Replacement Entitlement",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "entitlement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_slot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "FIRST_24H_DISCRETIONARY",
+        "MANUAL_SAME_REGION",
+        "FULFILLMENT_FAILURE"
+      ]
+    },
+    "status": {
+      "enum": [
+        "AVAILABLE",
+        "CONSUMING",
+        "CONSUMED",
+        "EXPIRED"
+      ]
+    },
+    "available_from": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consumed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cooldown_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "entitlement_id",
+    "runtime_slot_ref",
+    "kind",
+    "status",
+    "available_from",
+    "generation"
+  ]
+}

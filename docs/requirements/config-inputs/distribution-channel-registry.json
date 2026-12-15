@@ -1,0 +1,29 @@
+{
+  "owned": [
+    "VeloTok website/docs",
+    "email list",
+    "WeChat private-domain contacts",
+    "VeloTok Doctor Lite audience",
+    "GitHub/docs audience"
+  ],
+  "rented": [
+    "Douyin",
+    "Bilibili",
+    "WeChat Channels",
+    "Zhihu"
+  ],
+  "content_pillars": [
+    "Problem",
+    "Workflow",
+    "Incident",
+    "Build",
+    "Data",
+    "Philosophy"
+  ],
+  "primary_ctas": [
+    "VeloTok Doctor Lite",
+    "VeloTok Compatibility Matrix",
+    "VeloTok Runtime Status",
+    "Waitlist/Beta"
+  ]
+}

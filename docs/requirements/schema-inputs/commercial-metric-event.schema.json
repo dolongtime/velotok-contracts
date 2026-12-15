@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Commercial Metric Event",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric": {
+      "enum": [
+        "ACTIVATION",
+        "D7_RETENTION",
+        "D30_RETENTION",
+        "DOCTOR_USAGE",
+        "RUNTIME_SESSION",
+        "SUPPORT_MINUTES",
+        "EGRESS_INCIDENT",
+        "CANCELLATION_REASON",
+        "GROSS_MARGIN_FACT"
+      ]
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {},
+    "source": {
+      "enum": [
+        "PORTAL",
+        "DESKTOP",
+        "WORKER",
+        "FULFILLMENT",
+        "SUPPORT"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "metric",
+    "subject_ref",
+    "occurred_at",
+    "source"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "component",
+    "version",
+    "status",
+    "observed_at"
+  ],
+  "properties": {
+    "component": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "digest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "CURRENT_PRODUCTION_BASELINE",
+        "CANDIDATE",
+        "COMPATIBILITY_TESTING",
+        "LATEST_APPROVED_STABLE",
+        "BLOCKED",
+        "RETIRED"
+      ]
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Region Transition Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cooldown_hours": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rolling_window_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_successful_changes": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "preserve_old_endpoint": {
+      "type": "boolean"
+    },
+    "affinity_hint": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "policy_id",
+    "cooldown_hours",
+    "rolling_window_days",
+    "max_successful_changes",
+    "preserve_old_endpoint",
+    "affinity_hint"
+  ]
+}

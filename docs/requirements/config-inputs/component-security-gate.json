@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "approval_states": [
+    "SOURCE_COMMIT",
+    "PUBLISHED_IMAGE",
+    "SECURITY_VERIFIED",
+    "COMPATIBILITY_VERIFIED",
+    "ROLLBACK_VERIFIED",
+    "SOAKED",
+    "LATEST_APPROVED_STABLE"
+  ],
+  "xboard": {
+    "current_production_baseline": "8e4864b",
+    "published_image_candidate": "4f48e61",
+    "source_security_candidate": "e68fec5",
+    "required_source_fixes": [
+      "CVE-2026-39912 lineage or equivalent",
+      "subscription-token authentication bypass fix or equivalent"
+    ]
+  },
+  "php_security_floor": {
+    "8.2": "8.2.35",
+    "8.3": "8.3.36",
+    "8.4": "8.4.27",
+    "8.5": "8.5.12"
+  },
+  "note": "Security floor is necessary but not sufficient; exact container digest, PHP runtime, app source lineage, bridge parity and rollback must be observed."
+}

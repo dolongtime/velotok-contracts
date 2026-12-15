@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Source Trust",
+  "type": "object",
+  "required": [
+    "source_id",
+    "trust_class",
+    "pool"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "trust_class": {
+      "type": "string",
+      "enum": [
+        "OFFICIAL",
+        "USER_MANAGED",
+        "COMMUNITY",
+        "TRUSTED_PRIVATE",
+        "LOCAL",
+        "UNKNOWN"
+      ]
+    },
+    "pool": {
+      "type": "string",
+      "enum": [
+        "OFFICIAL_POOL",
+        "USER_POOL",
+        "COMMUNITY_POOL",
+        "LOCAL_POOL",
+        "QUARANTINE_POOL"
+      ]
+    },
+    "allow_private_resolution": {
+      "type": "boolean",
+      "default": false
+    },
+    "allow_in_automatic_fallback": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

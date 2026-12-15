@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "evidence-safe-benchmark-v1",
+  "unknown_instead_of_fabrication": true,
+  "measurements": [
+    "success_rate",
+    "connect_p50",
+    "connect_p95",
+    "connect_p99",
+    "ttfb_p50",
+    "ttfb_p95",
+    "jitter_mad",
+    "download_median",
+    "upload_median",
+    "tcp_connect",
+    "udp_associate",
+    "dns_probe",
+    "quic_probe",
+    "egress_identity_match"
+  ],
+  "packet_loss_requires_controlled_udp_echo": true
+}

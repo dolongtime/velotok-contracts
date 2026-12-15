@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-10-29",
+  "channels": [
+    {
+      "provider": "MarsProxies",
+      "account_ref": "mars-primary",
+      "failure_domain": "mars-common",
+      "independence": "SAME_PROVIDER"
+    },
+    {
+      "provider": "MarsProxies",
+      "account_ref": "mars-backup",
+      "failure_domain": "mars-common",
+      "independence": "SAME_PROVIDER"
+    },
+    {
+      "provider": "IPRoyal",
+      "account_ref": "iproyal-backup",
+      "failure_domain": "mars-iproyal-related",
+      "independence": "RELATED_PROVIDER"
+    }
+  ],
+  "future_requirement": "Add one independently controlled Static ISP supplier before claiming provider-level HA."
+}

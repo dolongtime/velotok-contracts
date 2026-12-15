@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC v1.4 Account Runtime Capsule",
+  "type": "object",
+  "required": [
+    "runtime_id",
+    "account_profile_ref",
+    "workspace_ref",
+    "continuity_ref",
+    "switch_mode",
+    "state"
+  ],
+  "properties": {
+    "runtime_id": {
+      "type": "string"
+    },
+    "account_profile_ref": {
+      "type": "string"
+    },
+    "workspace_ref": {
+      "type": "string"
+    },
+    "continuity_ref": {
+      "type": "string"
+    },
+    "environment_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tool_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "network_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_policy_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "switch_mode": {
+      "type": "string",
+      "enum": [
+        "NATIVE_SWITCH",
+        "COLD_RUNTIME",
+        "ISOLATED_PARALLEL"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "PREPARING",
+        "STARTING",
+        "VERIFYING",
+        "READY",
+        "QUIESCING",
+        "CHECKPOINTING",
+        "DETACHING",
+        "SEALED",
+        "DEGRADED",
+        "BLOCKED",
+        "ERROR",
+        "RECOVERY_REQUIRED"
+      ]
+    },
+    "browser_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "library_profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "credential_generation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ownership_manifest_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "projection_generation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_generation": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  }
+}

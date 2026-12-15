@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Endpoint Security Observation",
+  "type": "object",
+  "required": [
+    "family",
+    "observed_at",
+    "state"
+  ],
+  "properties": {
+    "family": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "policy_mode": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "SUPPORTED",
+        "SUPPORTED_WITH_POLICY",
+        "USER_ACTION_REQUIRED",
+        "CONFLICT",
+        "UNVERIFIED",
+        "BLOCKED"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

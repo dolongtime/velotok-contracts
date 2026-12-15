@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Runtime Ownership Manifest",
+  "type": "object",
+  "required": [
+    "runtime_id",
+    "generation"
+  ],
+  "properties": {
+    "runtime_id": {
+      "type": "string"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_dirs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "projected_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "projected_fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "credential_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "process_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "temporary_resources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

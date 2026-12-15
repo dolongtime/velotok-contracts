@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Node Context Health",
+  "type": "object",
+  "required": [
+    "node_id",
+    "context_id"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "network_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tcp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "udp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dns": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "egress": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "jitter_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "last_verified": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

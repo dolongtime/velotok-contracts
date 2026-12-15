@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "signed-component-manifest-v1",
+  "signature_required": true,
+  "sha256_required": true,
+  "approval_states": [
+    "SOURCE_KNOWN",
+    "ARTIFACT_PUBLISHED",
+    "SECURITY_VERIFIED",
+    "COMPATIBILITY_VERIFIED",
+    "SOAKED",
+    "LATEST_APPROVED_STABLE"
+  ],
+  "privileged_execution_requires_approved_manifest": true
+}

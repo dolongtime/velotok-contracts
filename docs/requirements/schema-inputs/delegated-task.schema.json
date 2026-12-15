@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Delegated Task",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caller_runtime_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worker_adapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "QUEUED",
+        "STARTING",
+        "RUNNING",
+        "BLOCKED",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "task_lease_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_manifest_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worktree_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_artifact_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "task_id",
+    "caller_runtime_ref",
+    "worker_adapter",
+    "status",
+    "task_lease_ref",
+    "context_manifest_ref"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "as_of": "2026-10-28",
+  "status": "CANONICAL_RECOMMENDATION",
+  "portal": {
+    "node": "24.19.0",
+    "next": "16.3.1",
+    "react": "19.2.8",
+    "typescript": "5.9.x",
+    "better_auth": "1.7.1",
+    "drizzle": "0.45.2",
+    "postgres": "18.4-bookworm",
+    "redis": "8.8.1-trixie",
+    "bullmq": "6.x"
+  },
+  "desktop": {
+    "rust": "stable pinned; Tauri 2.12 MSRV >=1.90",
+    "tauri": "2.12.x",
+    "react": "19.2.8",
+    "typescript": "5.9.x",
+    "ui": [
+      "Tailwind CSS 4.x",
+      "shadcn/ui",
+      "Base UI/Radix",
+      "Motion 14.x",
+      "Apache ECharts 6.1"
+    ],
+    "network_enforcement": "Windows Filtering Platform"
+  },
+  "egress": {
+    "xboard_node": "pin exact commit/version",
+    "kernel": "pin exact Xray/sing-box after parity tests",
+    "relay_agent": "Go recommended",
+    "upstream": "SOCKS5 fixed endpoint"
+  },
+  "contracts": {
+    "json_schema": "2020-12",
+    "openapi": "3.2.1"
+  },
+  "secrets": {
+    "production_preference": "OpenBao/Vault-compatible backend",
+    "rule": "raw SOCKS/provider secrets never reach Desktop"
+  },
+  "observability": [
+    "OpenTelemetry Collector",
+    "Prometheus",
+    "Grafana",
+    "structured logs"
+  ]
+}

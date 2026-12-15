@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "brand",
+    "public_product",
+    "internal_engine"
+  ],
+  "properties": {
+    "brand": {
+      "const": "VeloTok"
+    },
+    "public_product": {
+      "type": "string"
+    },
+    "internal_engine": {
+      "const": "CCMFC"
+    },
+    "public_assets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

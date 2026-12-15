@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "order": [
+    "verify_package_integrity",
+    "inventory_endpoint_security",
+    "lookup_compatibility",
+    "install_non_enforcing",
+    "validate_service_and_rollback",
+    "activate_wfp",
+    "redetect",
+    "ready_or_blocked"
+  ],
+  "full_device_enforcement_before_preflight": false,
+  "require_rollback_snapshot_before_wfp": true
+}

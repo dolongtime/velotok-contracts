@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "beta-static-socks5-capability-v1",
+  "version": 5,
+  "required_commands": [
+    "CONNECT",
+    "UDP_ASSOCIATE"
+  ],
+  "optional_commands": [
+    "BIND"
+  ],
+  "required_address_types": [
+    "IPv4",
+    "DOMAIN"
+  ],
+  "optional_address_types": [
+    "IPv6"
+  ],
+  "same_tcp_udp_public_ip_required": true,
+  "same_ip_renewal_required": true,
+  "request_level_rotation_forbidden": true,
+  "credentials": "server_side_secret_ref_only"
+}

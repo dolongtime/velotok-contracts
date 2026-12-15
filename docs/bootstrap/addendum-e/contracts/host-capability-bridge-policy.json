@@ -1,0 +1,22 @@
+{
+  "default": "deny",
+  "capabilities": [
+    "files.read",
+    "files.write",
+    "commands.exec",
+    "screen.observe",
+    "input.control",
+    "network.connect",
+    "app.open",
+    "app.automation"
+  ],
+  "required_metadata": [
+    "owner",
+    "scope",
+    "risk_tier",
+    "approval",
+    "audit_receipt",
+    "revocation"
+  ],
+  "unrestricted_shell_is_high_risk": true
+}

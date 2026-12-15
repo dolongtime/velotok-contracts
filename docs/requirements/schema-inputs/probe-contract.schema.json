@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Probe Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "probe_id",
+    "purpose",
+    "target",
+    "expected",
+    "timeout_ms",
+    "failure_semantics"
+  ],
+  "properties": {
+    "probe_id": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "target": {},
+    "expected": {},
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "freshness_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "dependency_assumptions": {
+      "type": "array",
+      "items": {}
+    },
+    "failure_semantics": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "purpose": "user-facing guidance; not an upstream risk score",
+  "verified_or_supported": [
+    {
+      "id": "own_account",
+      "guidance": "Use only accounts and credentials owned/authorized for the user or organization.",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "multi_device",
+      "guidance": "One subscriber may use multiple devices; product Slot limits are VeloTok policy, not claimed upstream device limits.",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "ip_location",
+      "guidance": "Active sessions may expose device/browser and IP-based approximate location; avoid unnecessary environment churn.",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "supported_region",
+      "guidance": "Use supported regions and satisfy identity/compliance prompts when legitimately required.",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "no_sharing",
+      "guidance": "Do not share personal account credentials with other people.",
+      "evidence": "VERIFIED"
+    },
+    {
+      "id": "no_bypass",
+      "guidance": "Do not use multiple accounts or tooling to evade limits, safeguards or enforcement.",
+      "evidence": "VERIFIED"
+    }
+  ],
+  "not_claimed": [
+    "unified_account_risk_score",
+    "residential_ip_fixed_bonus",
+    "datacenter_ip_fixed_penalty",
+    "vpn_automatic_ban",
+    "fixed_impossible_travel_threshold"
+  ]
+}

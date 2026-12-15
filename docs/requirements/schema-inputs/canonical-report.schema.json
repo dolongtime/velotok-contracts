@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Canonical Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "content_hash",
+    "facts",
+    "inferences",
+    "hypotheses",
+    "recommendations",
+    "negative_evidence",
+    "evidence_refs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "report_id": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {}
+    },
+    "inferences": {
+      "type": "array",
+      "items": {}
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {}
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {}
+    },
+    "negative_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "reason"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "NOT_OBSERVED",
+              "CHECKED_ABSENT",
+              "UNSUPPORTED",
+              "REDACTED",
+              "DOWNGRADED",
+              "UNKNOWN"
+            ]
+          },
+          "detail": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "field_deltas": {
+      "type": "array",
+      "items": {}
+    },
+    "sources": {
+      "type": "array",
+      "items": {}
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitivity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNKNOWN"
+      ]
+    },
+    "created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

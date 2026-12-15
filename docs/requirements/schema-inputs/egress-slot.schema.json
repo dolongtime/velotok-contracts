@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Slot",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "egress_slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PENDING",
+        "ALLOCATED",
+        "VERIFYING",
+        "READY",
+        "DEGRADED",
+        "ROTATION_REQUIRED",
+        "REVOKED"
+      ]
+    },
+    "primary_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "secondary_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_slot_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observed_public_ip_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_country": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "egress_slot_id",
+    "region",
+    "status",
+    "primary_ref",
+    "generation"
+  ]
+}

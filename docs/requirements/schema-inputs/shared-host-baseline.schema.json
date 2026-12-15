@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Host Baseline",
+  "type": "object",
+  "required": [
+    "generation",
+    "checks",
+    "observed_at"
+  ],
+  "properties": {
+    "generation": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "fresh_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_reuse_allowed": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

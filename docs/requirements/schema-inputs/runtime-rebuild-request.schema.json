@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "runtime_id",
+    "operation",
+    "user_intent"
+  ],
+  "properties": {
+    "runtime_id": {
+      "type": "string"
+    },
+    "operation": {
+      "const": "CLEAN_REBUILD"
+    },
+    "user_intent": {
+      "type": "boolean"
+    },
+    "preserve_project": {
+      "const": true
+    },
+    "restore_continuity": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Remote Policy Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "issuer",
+    "policy_generation",
+    "issued_at",
+    "expires_at",
+    "scope",
+    "payload",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "policy_generation": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {},
+    "payload": {},
+    "signature": {
+      "type": "string"
+    },
+    "key_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rollback_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

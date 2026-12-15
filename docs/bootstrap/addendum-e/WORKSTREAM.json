@@ -1,0 +1,27 @@
+{
+  "id": "01-CONTRACTS",
+  "repo": "velotok-contracts",
+  "scope": "Own schemas, events, enums, fixtures, codegen and compatibility-safe contract evolution.",
+  "inputs": [
+    "beta-xray-protocol-baseline.json",
+    "socks5-capability-policy.json",
+    "privacy-guard-policy.json",
+    "recovery-orchestrator-policy.json"
+  ],
+  "accept": [
+    "Schemas meta-validate",
+    "Examples validate",
+    "Breaking changes versioned",
+    "TS/Rust/Go models reproducible"
+  ],
+  "docs": [
+    "231-v1.9-Addendum-E-Protocol-Egress-Privacy-Recovery.md",
+    "233-Static-SOCKS5-Capability-Contract.md",
+    "236-Local-Runtime-Privacy-Guard.md",
+    "237-State-Aware-Recovery-Orchestrator.md",
+    "240-Canonical-Contract-Compiler.md"
+  ],
+  "implementer": "cc",
+  "reviewer": "cx",
+  "status": "SPECIFICATION_READY_IMPLEMENTATION_NOT_RUN"
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Lease",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "lease_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "endpoint_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_lease_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "REQUESTED",
+        "PROVISIONING",
+        "ACTIVE",
+        "RENEW_DUE",
+        "RENEWING",
+        "EXPIRING",
+        "RELEASED",
+        "FAILED"
+      ]
+    },
+    "issued_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "renewal_due_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "renewable_same_ip": {
+      "type": "boolean"
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "lease_id",
+    "endpoint_ref",
+    "state",
+    "issued_at",
+    "expires_at",
+    "renewable_same_ip",
+    "generation"
+  ]
+}

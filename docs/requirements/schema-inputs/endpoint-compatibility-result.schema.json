@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Endpoint Compatibility Result",
+  "type": "object",
+  "required": [
+    "fingerprint",
+    "result",
+    "tested_at"
+  ],
+  "properties": {
+    "fingerprint": {
+      "type": "object"
+    },
+    "result": {
+      "enum": [
+        "SUPPORTED",
+        "SUPPORTED_WITH_POLICY",
+        "USER_ACTION_REQUIRED",
+        "CONFLICT",
+        "UNVERIFIED",
+        "BLOCKED",
+        "STALE"
+      ]
+    },
+    "required_policy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocking_phase": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tested_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

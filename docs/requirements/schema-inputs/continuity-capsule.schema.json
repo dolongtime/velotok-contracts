@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Continuity Capsule",
+  "type": "object",
+  "required": [
+    "project_id",
+    "workspace_ref",
+    "continuity_revision",
+    "active_task",
+    "next_steps"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "workspace_ref": {
+      "type": "string"
+    },
+    "continuity_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "objective": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "active_task": {
+      "type": "string"
+    },
+    "task_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_branch": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dirty_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

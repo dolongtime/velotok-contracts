@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Target Adapter Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "provides",
+    "trust_class"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "target_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provides": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TargetDiscovery",
+          "ConfigProjection",
+          "ForeignLockInterop",
+          "CredentialAdapter",
+          "RuntimeIsolation",
+          "ProcessLifecycle",
+          "IdentityVerification",
+          "LibraryProjection",
+          "NativeHistory",
+          "NativeSwitch"
+        ]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_access": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "binary_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trust_class": {
+      "type": "string",
+      "enum": [
+        "BUILT_IN",
+        "RELEASE_DECLARED",
+        "SIGNED_PINNED"
+      ]
+    }
+  }
+}

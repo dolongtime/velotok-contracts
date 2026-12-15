@@ -1,0 +1,21 @@
+{
+  "MarsProxies": {
+    "architecture_status": "NOT_RAW_RESALE",
+    "single_source_ip_alignment": true,
+    "raw_credentials_to_customer": false,
+    "contract_interpretation": "UNRESOLVED",
+    "notes": [
+      "Clause 4.4 aligns with same-network/same-source-IP topology.",
+      "Clause 4.9 contains broad third-party availability language; do not self-certify legal approval or breach."
+    ]
+  },
+  "IPRoyal": {
+    "architecture_status": "NOT_RAW_RESALE",
+    "single_source_ip_alignment": true,
+    "raw_credentials_to_customer": false,
+    "contract_interpretation": "UNRESOLVED",
+    "notes": [
+      "Public 2026 terms prohibit reselling/providing Services for third-party commercial exploitation; treat as separate contract review."
+    ]
+  }
+}

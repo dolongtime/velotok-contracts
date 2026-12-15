@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:ordinary-user-runtime-safety-guidance",
+  "type": "object",
+  "required": [
+    "purpose",
+    "verified_or_supported",
+    "not_claimed"
+  ],
+  "properties": {
+    "purpose": {
+      "type": "string"
+    },
+    "verified_or_supported": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "guidance",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "guidance": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "not_claimed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

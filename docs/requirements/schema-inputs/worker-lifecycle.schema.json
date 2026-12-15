@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Managed Worker State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worker_id",
+    "state",
+    "runtime_ref",
+    "project_ref"
+  ],
+  "properties": {
+    "worker_id": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "SPAWNING",
+        "TRUST_REQUIRED",
+        "READY_FOR_PROMPT",
+        "PROMPT_ACCEPTED",
+        "RUNNING",
+        "BLOCKED",
+        "FINISHED",
+        "FAILED"
+      ]
+    },
+    "runtime_ref": {
+      "type": "string"
+    },
+    "project_ref": {
+      "type": "string"
+    },
+    "process_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "workspace_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "failure_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

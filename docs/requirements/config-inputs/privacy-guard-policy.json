@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "runtime-privacy-guard-v1",
+  "scope": "velotok_owned_ai_requests",
+  "default_fail_mode": "fail_closed",
+  "actions": [
+    "MASK",
+    "WARN",
+    "BLOCK"
+  ],
+  "default_rules": {
+    "api_key": "MASK",
+    "private_key": "BLOCK",
+    "password": "MASK",
+    "session_token": "BLOCK",
+    "email": "MASK",
+    "phone": "MASK"
+  },
+  "secret_ref_required_for_tool_resolution": true,
+  "native_target_traffic_mitm": false,
+  "audit_raw_secret_storage": false
+}

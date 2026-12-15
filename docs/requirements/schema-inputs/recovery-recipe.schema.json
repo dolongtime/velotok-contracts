@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Recovery Recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recipe_id",
+    "trigger",
+    "safe_actions",
+    "max_attempts",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "recipe_id": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "failure_class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {}
+    },
+    "safe_actions": {
+      "type": "array",
+      "items": {}
+    },
+    "rollback": {
+      "type": "array",
+      "items": {}
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cooldown_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rolling_window_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "escalation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

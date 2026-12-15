@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:privacy-guard",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "scope",
+    "default_fail_mode",
+    "actions",
+    "native_target_traffic_mitm"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "scope": {
+      "const": "velotok_owned_ai_requests"
+    },
+    "default_fail_mode": {
+      "const": "fail_closed"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "MASK",
+          "WARN",
+          "BLOCK"
+        ]
+      }
+    },
+    "native_target_traffic_mitm": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

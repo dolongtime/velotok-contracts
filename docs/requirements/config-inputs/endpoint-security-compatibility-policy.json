@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "priority": "P0",
+  "states": [
+    "SUPPORTED",
+    "SUPPORTED_WITH_POLICY",
+    "USER_ACTION_REQUIRED",
+    "CONFLICT",
+    "UNVERIFIED",
+    "BLOCKED"
+  ],
+  "default_unknown_state": "UNVERIFIED",
+  "disable_security_product_allowed": false,
+  "velotok_may_mutate_only_owned_state": true,
+  "revalidation_triggers": [
+    "windows_build_change",
+    "velotok_change",
+    "xray_change",
+    "security_product_change",
+    "security_policy_change"
+  ]
+}

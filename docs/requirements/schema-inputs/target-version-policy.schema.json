@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Target Version Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "installed_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supported_versions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "enum": [
+        "SUPPORTED",
+        "AVAILABLE_UNAPPROVED",
+        "UNSUPPORTED_INSTALLED",
+        "COMPATIBILITY_TESTING",
+        "APPROVED",
+        "BLOCKED"
+      ]
+    },
+    "parity_evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "target_id",
+    "supported_versions",
+    "state",
+    "updated_at"
+  ]
+}

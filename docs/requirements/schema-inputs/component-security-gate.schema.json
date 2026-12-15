@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:component-security-gate",
+  "type": "object",
+  "required": [
+    "approval_states",
+    "xboard",
+    "php_security_floor"
+  ],
+  "properties": {
+    "approval_states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "xboard": {
+      "type": "object"
+    },
+    "php_security_floor": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

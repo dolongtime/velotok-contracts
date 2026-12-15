@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "targets": [
+    {
+      "id": "cc",
+      "display": "CC"
+    },
+    {
+      "id": "cx",
+      "display": "CX"
+    }
+  ],
+  "scope": [
+    "ui",
+    "docs",
+    "code_identifiers",
+    "database",
+    "events",
+    "schemas",
+    "logs"
+  ],
+  "integration_literals": "private_target_adapter_only"
+}

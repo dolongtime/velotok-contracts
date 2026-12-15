@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "baseline_id": "us-windows-beta-xray-three-lane-v1",
+  "kernel_family": "xray",
+  "kernel_version_policy": "latest_approved_stable",
+  "lanes": [
+    {
+      "id": "reality",
+      "protocol": "vless",
+      "transport": "reality",
+      "failure_domain": "direct_tcp",
+      "beta_required": true
+    },
+    {
+      "id": "hy2",
+      "protocol": "hysteria2",
+      "transport": "udp_quic",
+      "failure_domain": "udp_quic",
+      "beta_required": true
+    },
+    {
+      "id": "xhttp",
+      "protocol": "vless",
+      "transport": "xhttp",
+      "failure_domain": "http_transport",
+      "beta_required": true
+    }
+  ],
+  "shared_egress_binding": true,
+  "customer_protocol_picker": false,
+  "path_change_must_preserve_egress_identity_when_healthy": true
+}

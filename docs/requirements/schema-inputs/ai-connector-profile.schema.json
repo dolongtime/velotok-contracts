@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC AI Connector Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "connector_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "NATIVE_ACCOUNT",
+        "BYOK",
+        "EMBEDDED_AI_FEATURE"
+      ]
+    },
+    "provider_adapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "customer_visible_raw_api": {
+      "type": "boolean"
+    },
+    "customer_visible_provider_balance": {
+      "type": "boolean"
+    },
+    "cost_guard_policy_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ENABLED",
+        "DISABLED",
+        "BLOCKED",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "connector_id",
+    "mode",
+    "provider_adapter",
+    "customer_visible_raw_api",
+    "customer_visible_provider_balance",
+    "status"
+  ]
+}

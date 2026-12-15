@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Support Resolution",
+  "type": "object",
+  "required": [
+    "resolution_id",
+    "verification_state",
+    "evidence_refs"
+  ],
+  "properties": {
+    "resolution_id": {
+      "type": "string"
+    },
+    "verification_state": {
+      "enum": [
+        "CANDIDATE",
+        "VERIFIED",
+        "REJECTED",
+        "STALE"
+      ]
+    },
+    "environment_scope": {
+      "type": "object"
+    },
+    "source_hash": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "knowledge_text": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

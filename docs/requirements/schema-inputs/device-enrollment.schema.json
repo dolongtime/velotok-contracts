@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Device Enrollment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "device_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED"
+      ]
+    },
+    "enrolled_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "last_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device_public_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attestation_level": {
+      "enum": [
+        "NONE",
+        "SOFTWARE",
+        "OS_PROTECTED",
+        "HARDWARE_BACKED",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "device_ref",
+    "subject_ref",
+    "status",
+    "enrolled_at",
+    "device_public_key",
+    "attestation_level"
+  ]
+}

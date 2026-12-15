@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Projection Record",
+  "type": "object",
+  "required": [
+    "projection_id",
+    "target_id",
+    "source_owner",
+    "config_path",
+    "ownership_state",
+    "drift_state",
+    "projection_generation"
+  ],
+  "properties": {
+    "projection_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "target_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_owner": {
+      "type": "string"
+    },
+    "source_generation": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "config_path": {
+      "type": "string"
+    },
+    "field_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applied_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observed_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "credential_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ownership_state": {
+      "type": "string",
+      "enum": [
+        "OWNED",
+        "PROJECTED",
+        "SHARED",
+        "UNOWNED",
+        "UNKNOWN"
+      ]
+    },
+    "drift_state": {
+      "type": "string",
+      "enum": [
+        "MATCHED",
+        "USER_CHANGED",
+        "THIRD_PARTY_CHANGED",
+        "TARGET_REMOVED",
+        "TARGET_MOVED",
+        "UNREACHABLE",
+        "BYPASSED",
+        "UNKNOWN"
+      ]
+    },
+    "projection_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "policy_generation": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

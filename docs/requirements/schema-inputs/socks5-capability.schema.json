@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:socks5-capability",
+  "type": "object",
+  "required": [
+    "version",
+    "required_commands",
+    "same_tcp_udp_public_ip_required",
+    "same_ip_renewal_required"
+  ],
+  "properties": {
+    "version": {
+      "const": 5
+    },
+    "required_commands": {
+      "type": "array",
+      "contains": {
+        "const": "CONNECT"
+      },
+      "minContains": 1
+    },
+    "same_tcp_udp_public_ip_required": {
+      "const": true
+    },
+    "same_ip_renewal_required": {
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}

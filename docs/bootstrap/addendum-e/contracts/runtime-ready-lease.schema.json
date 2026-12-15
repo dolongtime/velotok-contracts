@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "runtime_id",
+    "lease_id",
+    "issued_at",
+    "status",
+    "generations"
+  ],
+  "properties": {
+    "runtime_id": {
+      "type": "string"
+    },
+    "lease_id": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "RECHECK_REQUIRED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    "generations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

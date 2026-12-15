@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Node Health",
+  "type": "object",
+  "required": [
+    "node_id",
+    "state",
+    "verification_depth",
+    "confidence"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "CHECKING",
+        "HEALTHY",
+        "DEGRADED",
+        "COOLDOWN",
+        "FAILED",
+        "RETIRED",
+        "QUARANTINED"
+      ]
+    },
+    "verification_depth": {
+      "type": "string",
+      "enum": [
+        "PARSED",
+        "ENGINE_ACCEPTED",
+        "ENGINE_STARTED",
+        "LOCAL_LISTENER_OWNED",
+        "TRANSPORT_CONNECTED",
+        "E2E_TARGET_REACHED",
+        "EGRESS_VERIFIED",
+        "DNS_PATH_VERIFIED",
+        "FULL_PROFILE_VERIFIED"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "VERIFIED",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "UNKNOWN",
+        "CONFLICT"
+      ]
+    },
+    "success_streak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failure_streak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_outcome": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_success": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_failure": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_probe": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

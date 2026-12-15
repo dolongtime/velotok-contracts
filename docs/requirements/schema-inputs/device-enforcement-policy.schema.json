@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Device Enforcement Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot_device_ratio": {
+      "const": 1
+    },
+    "max_active_leases_per_slot": {
+      "const": 1
+    },
+    "same_account_default_concurrency": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "physical_device_required": {
+      "type": "boolean"
+    },
+    "vm_allowed": {
+      "type": "boolean"
+    },
+    "lan_forwarding_allowed": {
+      "type": "boolean"
+    },
+    "self_service_rebind_cooldown_hours": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "policy_id",
+    "slot_device_ratio",
+    "max_active_leases_per_slot",
+    "same_account_default_concurrency",
+    "physical_device_required",
+    "vm_allowed",
+    "lan_forwarding_allowed",
+    "self_service_rebind_cooldown_hours"
+  ]
+}

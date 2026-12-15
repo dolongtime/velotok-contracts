@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "owner",
+    "scope",
+    "risk_tier",
+    "approval"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object"
+    },
+    "risk_tier": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "approval": {
+      "enum": [
+        "POLICY",
+        "USER",
+        "ADMIN",
+        "DENY"
+      ]
+    },
+    "revocable": {
+      "type": "boolean"
+    }
+  }
+}

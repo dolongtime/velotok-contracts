@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Installer Security Preflight",
+  "type": "object",
+  "required": [
+    "phase",
+    "status"
+  ],
+  "properties": {
+    "phase": {
+      "enum": [
+        "INTEGRITY",
+        "INVENTORY",
+        "COMPATIBILITY",
+        "INSTALL_NON_ENFORCING",
+        "SERVICE_VALIDATION",
+        "WFP_ACTIVATION",
+        "REDETECT"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "WARN",
+        "BLOCKED",
+        "UNVERIFIED"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

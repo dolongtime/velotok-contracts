@@ -1,0 +1,19 @@
+{
+  "operation": "CLEAN_REBUILD",
+  "strategy": "create_new_verify_commit_retire_old",
+  "preserve": [
+    "project_source",
+    "explicit_project_continuity",
+    "non_velotok_user_data"
+  ],
+  "recreate": [
+    "runtime_generation",
+    "approved_target_install",
+    "account_capsule",
+    "config_projection",
+    "environment_profile",
+    "network_path_generation"
+  ],
+  "hardware_identity_spoofing": false,
+  "old_generation_retained_until_commit": true
+}

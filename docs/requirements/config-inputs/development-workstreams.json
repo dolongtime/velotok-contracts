@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "program": "VeloTok v1.9 Addendum D",
+  "code_repositories": [
+    "velotok-contracts",
+    "velotok-portal",
+    "velotok-desktop",
+    "velotok-egress"
+  ],
+  "workstreams": [
+    {
+      "id": "program-lead",
+      "repo": null,
+      "parallel_after_wave0": true,
+      "role": "orchestration_governance"
+    },
+    {
+      "id": "contracts",
+      "repo": "velotok-contracts",
+      "parallel_after_wave0": true,
+      "role": "contract_source_of_truth"
+    },
+    {
+      "id": "portal",
+      "repo": "velotok-portal",
+      "parallel_after_wave0": true,
+      "role": "commerce_intelligence"
+    },
+    {
+      "id": "desktop",
+      "repo": "velotok-desktop",
+      "parallel_after_wave0": true,
+      "role": "windows_runtime"
+    },
+    {
+      "id": "egress",
+      "repo": "velotok-egress",
+      "parallel_after_wave0": true,
+      "role": "relay_provider"
+    },
+    {
+      "id": "integration-qa",
+      "repo": null,
+      "parallel_after_wave0": true,
+      "role": "cross_repo_acceptance"
+    }
+  ],
+  "wave0_must_complete_before_full_parallel": true,
+  "human_merge_authority": true,
+  "implementer": "cc",
+  "reviewer": "cx"
+}

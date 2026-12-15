@@ -1,0 +1,32 @@
+{
+  "orchestrator": "Omnigent",
+  "program_lead": "Human + Program Lead Agent",
+  "merge_authority": "Human",
+  "repositories": [
+    {
+      "repo": "velotok-contracts",
+      "implementer": "CC",
+      "reviewer": "CX",
+      "worktree_isolation": true
+    },
+    {
+      "repo": "velotok-portal",
+      "implementer": "CC",
+      "reviewer": "CX",
+      "worktree_isolation": true
+    },
+    {
+      "repo": "velotok-desktop",
+      "implementer": "CC",
+      "reviewer": "CX",
+      "worktree_isolation": true
+    },
+    {
+      "repo": "velotok-egress",
+      "implementer": "CC",
+      "reviewer": "CX",
+      "worktree_isolation": true
+    }
+  ],
+  "target_naming_policy": "neutral-cc-cx"
+}

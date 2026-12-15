@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "required": [
+    "activation",
+    "d7_retention",
+    "d30_retention",
+    "doctor_usage",
+    "runtime_sessions",
+    "support_minutes_per_user",
+    "egress_incidents",
+    "cancellation_reason",
+    "gross_margin"
+  ],
+  "recommended": [
+    "time_to_first_ready",
+    "activation_failure_reason",
+    "compatibility_block_rate",
+    "recovery_success_rate",
+    "drift_incidents",
+    "ai_cost_per_active_user",
+    "egress_cost_per_slot",
+    "payment_failure_rate"
+  ]
+}

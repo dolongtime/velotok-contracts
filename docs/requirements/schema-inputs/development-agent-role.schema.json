@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Development Agent Role",
+  "type": "object",
+  "required": [
+    "repo",
+    "implementer",
+    "reviewer"
+  ],
+  "properties": {
+    "repo": {
+      "type": "string"
+    },
+    "implementer": {
+      "const": "CC"
+    },
+    "reviewer": {
+      "const": "CX"
+    },
+    "orchestrator": {
+      "type": "string"
+    },
+    "merge_authority": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

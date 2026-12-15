@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Passive Observation Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_poll_default": {
+      "enum": [
+        "DISABLED",
+        "ADAPTIVE",
+        "REQUIRED"
+      ]
+    },
+    "user_refresh_allowed": {
+      "type": "boolean"
+    },
+    "prefer_response_metadata": {
+      "const": true
+    },
+    "max_background_frequency_seconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 60
+    }
+  },
+  "required": [
+    "policy_id",
+    "remote_poll_default",
+    "user_refresh_allowed",
+    "prefer_response_metadata"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "1.9.0",
+  "deadline_target_weeks": 8,
+  "scope": {
+    "os": [
+      "Windows"
+    ],
+    "regions": [
+      "US"
+    ],
+    "targets": {
+      "required": 1,
+      "stretch_max": 2
+    },
+    "egress": "Dedicated Static ISP",
+    "transport": "Xray-to-Xray",
+    "repos": 4
+  },
+  "required_capabilities": [
+    "Portal purchase/subscription/slot",
+    "Device enrollment/lease",
+    "Windows Core Service",
+    "WFP Fail-Closed",
+    "Xray client/relay",
+    "Static ISP lifecycle",
+    "Doctor Detect-Repair-Re-Detect",
+    "Target Compatibility Lock",
+    "Target #1 READY",
+    "Emergency Recovery",
+    "Installer/update rollback"
+  ],
+  "defer_first": [
+    "Target #2 when Target #1 is unstable",
+    "Advanced dashboards",
+    "Public Doctor Lite",
+    "Public Compatibility site",
+    "Delegation Fabric",
+    "macOS/Linux",
+    "additional regions",
+    "advanced enterprise controls"
+  ]
+}

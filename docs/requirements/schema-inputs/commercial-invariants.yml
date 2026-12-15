@@ -1,0 +1,31 @@
+commercial_invariants:
+- id: C-01
+  rule: Model substitution or fallback must not be silent; it requires explicit policy
+    and evidence.
+- id: C-02
+  rule: User prompts, source code, credentials and runtime telemetry are not a data-resale
+    product.
+- id: C-03
+  rule: CCMFC must not operate an opaque prepaid stored-value shadow bank as its core
+    commercial model.
+- id: C-04
+  rule: Mass consumer subscription account farming must not be used as the backend
+    supply chain.
+- id: C-05
+  rule: Provider safety, authentication, quota, attestation or access-control enforcement
+    must not be bypassed as a product capability.
+- id: C-06
+  rule: Upstream SOCKS5 credentials are internal fulfillment secrets and must not
+    be exposed as standalone customer credentials.
+- id: C-07
+  rule: Actual embedded Managed Egress capability must be truthfully represented to
+    payment providers and contracts.
+- id: C-08
+  rule: Stable Egress is a product promise; normal requests/sessions must not silently
+    rotate a bound public IP.
+- id: C-09
+  rule: Standard plans map purchased Runtime Slots directly to enrolled device count;
+    additional device access requires additional entitlement.
+- id: C-10
+  rule: Standard plans do not reserve one historical IP per previously visited country;
+    multi-region reservation is a separately priced Enterprise capability.

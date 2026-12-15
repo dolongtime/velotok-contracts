@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Verification Outcome",
+  "type": "object",
+  "required": [
+    "outcome",
+    "subject_id",
+    "verification_depth"
+  ],
+  "properties": {
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "NODE_FAILURE",
+        "ENGINE_FAILURE",
+        "SOURCE_FAILURE",
+        "DNS_FAILURE",
+        "TARGET_FAILURE",
+        "LOCAL_NETWORK_FAILURE",
+        "POLICY_BLOCK",
+        "CONFIG_INVALID",
+        "UNSUPPORTED",
+        "TIMEOUT",
+        "CANCELLED",
+        "INCONCLUSIVE"
+      ]
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "verification_depth": {
+      "type": "string"
+    },
+    "control_path_healthy": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

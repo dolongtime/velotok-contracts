@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:network-failure-domain-policy",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "default_mode",
+    "dimensions",
+    "states",
+    "on_managed_path_loss",
+    "silent_failover"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "default_mode": {
+      "const": "fail_closed"
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 5
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "on_managed_path_loss": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "silent_failover": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

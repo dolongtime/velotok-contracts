@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "runtime_slot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "egress_slot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "binding_status": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "PAUSED",
+        "REVOKED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "last_verified_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "runtime_slot_ref",
+    "egress_slot_ref",
+    "generation",
+    "binding_status",
+    "created_at"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime Environment Consistency",
+  "type": "object",
+  "required": [
+    "field",
+    "observed_state"
+  ],
+  "properties": {
+    "field": {
+      "enum": [
+        "TIMEZONE",
+        "LOCALE",
+        "REGION",
+        "TARGET_LANGUAGE"
+      ]
+    },
+    "expected": {},
+    "observed": {},
+    "observed_state": {
+      "enum": [
+        "OBSERVED",
+        "MATCHED",
+        "MISMATCHED",
+        "UNSUPPORTED",
+        "UNKNOWN"
+      ]
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "scope": {
+      "enum": [
+        "PROCESS",
+        "TARGET",
+        "USER",
+        "DEVICE"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

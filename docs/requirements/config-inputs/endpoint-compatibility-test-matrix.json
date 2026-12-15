@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "families": [
+    {
+      "family": "microsoft_defender_firewall",
+      "priority": "P0",
+      "status": "UNVERIFIED"
+    },
+    {
+      "family": "consumer_antivirus",
+      "priority": "P1",
+      "status": "UNVERIFIED"
+    },
+    {
+      "family": "third_party_firewall",
+      "priority": "P0",
+      "status": "UNVERIFIED"
+    },
+    {
+      "family": "enterprise_edr",
+      "priority": "P2",
+      "status": "UNVERIFIED"
+    },
+    {
+      "family": "vpn_tun_wfp_products",
+      "priority": "P0",
+      "status": "UNVERIFIED"
+    },
+    {
+      "family": "wdac_applocker_cfa",
+      "priority": "P2",
+      "status": "UNVERIFIED"
+    }
+  ]
+}

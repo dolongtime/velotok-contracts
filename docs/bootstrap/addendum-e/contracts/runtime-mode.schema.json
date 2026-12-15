@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "NATIVE_PROTECTED_RUNTIME",
+        "COLD_RUNTIME",
+        "ISOLATED_PARALLEL",
+        "ISOLATED_VM_RUNTIME"
+      ]
+    },
+    "generation": {
+      "type": "string"
+    },
+    "project_binding": {
+      "type": "string"
+    },
+    "ready_lease_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

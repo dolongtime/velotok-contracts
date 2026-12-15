@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Commercial Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_slots": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "registered_devices": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "billing_cycles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "MONTHLY",
+          "ANNUAL"
+        ]
+      }
+    },
+    "allowed_regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "managed_egress": {
+      "type": "boolean"
+    },
+    "enterprise_custom": {
+      "type": "boolean"
+    },
+    "slot_device_ratio": {
+      "type": "integer",
+      "const": 1
+    },
+    "device_policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region_transition_policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "egress_lifecycle_policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bandwidth_policy_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "plan_id",
+    "name",
+    "runtime_slots",
+    "registered_devices",
+    "billing_cycles",
+    "allowed_regions",
+    "managed_egress",
+    "enterprise_custom",
+    "slot_device_ratio",
+    "device_policy_ref",
+    "region_transition_policy_ref",
+    "egress_lifecycle_policy_ref",
+    "bandwidth_policy_ref"
+  ]
+}

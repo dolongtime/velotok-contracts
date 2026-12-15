@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Device Slot Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "binding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_slot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "REBINDING",
+        "SUSPENDED",
+        "REVOKED"
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bound_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rebind_cooldown_until": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "binding_id",
+    "runtime_slot_ref",
+    "device_ref",
+    "state",
+    "generation",
+    "bound_at"
+  ]
+}

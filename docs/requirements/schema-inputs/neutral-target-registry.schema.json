@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:neutral-target-registry",
+  "type": "object",
+  "required": [
+    "targets",
+    "scope"
+  ],
+  "properties": {
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "display"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "cc",
+              "cx"
+            ]
+          },
+          "display": {
+            "enum": [
+              "CC",
+              "CX"
+            ]
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

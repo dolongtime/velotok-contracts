@@ -1,0 +1,17 @@
+{
+  "claim": "FULL_DEVICE_PROTECTION",
+  "platform": "windows_physical",
+  "required_cases": [
+    "qemu_whpx_tcp",
+    "qemu_whpx_udp",
+    "virtual_nic_forwarding",
+    "local_proxy_process",
+    "tun_tap",
+    "dns_outside_managed_path",
+    "lan_forwarding",
+    "guest_direct_egress",
+    "ipv4_tcp",
+    "ipv4_udp"
+  ],
+  "unverified_until_run": true
+}

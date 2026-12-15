@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Workspace Freshness",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "workspace_id",
+    "git_head",
+    "dirty_state",
+    "freshness"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "worktree_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "git_head": {
+      "type": "string"
+    },
+    "base_head": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dirty_state": {
+      "type": "boolean"
+    },
+    "context_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_generation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "freshness": {
+      "enum": [
+        "CURRENT",
+        "STALE",
+        "UNKNOWN"
+      ]
+    }
+  }
+}

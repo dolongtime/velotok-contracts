@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Flow Generation Manifest",
+  "type": "object",
+  "required": [
+    "generation",
+    "state",
+    "node_set_ref",
+    "rule_set_ref",
+    "engine_config_ref"
+  ],
+  "properties": {
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "BUILDING",
+        "VALIDATING",
+        "STAGED",
+        "ACTIVATING",
+        "ACTIVE",
+        "ROLLING_BACK",
+        "FAILED",
+        "RETIRED"
+      ]
+    },
+    "node_set_ref": {
+      "type": "string"
+    },
+    "rule_set_ref": {
+      "type": "string"
+    },
+    "engine_config_ref": {
+      "type": "string"
+    },
+    "previous_generation": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

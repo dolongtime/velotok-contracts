@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Next Action",
+  "type": "object",
+  "required": [
+    "runtime_state",
+    "primary_action"
+  ],
+  "properties": {
+    "runtime_state": {
+      "type": "string"
+    },
+    "primary_action": {
+      "type": "string"
+    },
+    "blocking_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondary_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

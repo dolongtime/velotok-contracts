@@ -1,0 +1,11 @@
+{
+  "brand": "VeloTok",
+  "public_product": "VeloTok Desktop Assurance",
+  "internal_engine": "CCMFC",
+  "public_assets": [
+    "VeloTok Doctor Lite",
+    "VeloTok Doctor",
+    "VeloTok Compatibility Matrix",
+    "VeloTok Runtime Status"
+  ]
+}

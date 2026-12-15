@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:velotok:recovery-orchestrator",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "phases",
+    "default_entry",
+    "unknown_mutated_state"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_entry": {
+      "const": "plan"
+    },
+    "unknown_mutated_state": {
+      "const": "BLOCKED_NEEDS_HUMAN"
+    }
+  },
+  "additionalProperties": true
+}

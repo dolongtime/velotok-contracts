@@ -1,0 +1,17 @@
+{
+  "version": "1.9.0",
+  "steps": [
+    "Portal entitlement",
+    "Device enrollment/lease",
+    "Windows Core Service",
+    "WFP enforcement",
+    "Xray Client",
+    "Xray US Relay",
+    "Dedicated Static ISP endpoint",
+    "Doctor/Re-Detect",
+    "Official Target Authentication",
+    "Target-specific verification",
+    "READY"
+  ],
+  "week4_rule": "If critical path is not demonstrably working by end of Week 4, raise schedule risk and stop non-critical feature additions."
+}

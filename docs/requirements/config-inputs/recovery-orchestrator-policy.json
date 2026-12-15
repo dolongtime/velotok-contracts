@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "state-aware-recovery-v1",
+  "phases": [
+    "plan",
+    "audit",
+    "prepare",
+    "apply",
+    "verify",
+    "status",
+    "rollback"
+  ],
+  "default_entry": "plan",
+  "unknown_mutated_state": "BLOCKED_NEEDS_HUMAN",
+  "recovery_truth_owner": "velotok_canonical_plus_observed_evidence",
+  "mutations_require_approval_lease": true
+}

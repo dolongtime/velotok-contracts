@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Runtime Transition",
+  "type": "object",
+  "required": [
+    "transition_id",
+    "from_runtime_ref",
+    "to_runtime_ref",
+    "state"
+  ],
+  "properties": {
+    "transition_id": {
+      "type": "string"
+    },
+    "from_runtime_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_runtime_ref": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "PREFLIGHT",
+        "LOCKING",
+        "QUIESCING",
+        "CHECKPOINTING",
+        "SNAPSHOTTING",
+        "DETACHING",
+        "PREPARING_TARGET",
+        "RESTORING",
+        "STARTING",
+        "VERIFYING_IDENTITY",
+        "BINDING_PROJECT",
+        "RESTORING_CONTINUITY",
+        "COMMITTING",
+        "READY",
+        "ABORTED",
+        "ROLLBACK_REQUIRED",
+        "ROLLING_BACK",
+        "RECOVERY_REQUIRED"
+      ]
+    },
+    "mutation_started": {
+      "type": "boolean"
+    },
+    "rollback_generation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recovery_marker_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

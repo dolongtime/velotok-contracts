@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "lead_id",
+    "first_touch"
+  ],
+  "properties": {
+    "lead_id": {
+      "type": "string"
+    },
+    "anonymous_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "user_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_touch": {
+      "$ref": "#/$defs/touch"
+    },
+    "last_touch": {
+      "$ref": "#/$defs/touch"
+    },
+    "doctor_lite_started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "registered_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "paid_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_ready_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "touch": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "medium": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "campaign": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "landing_page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

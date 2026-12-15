@@ -1,0 +1,24 @@
+{
+  "modes": [
+    {
+      "id": "NATIVE_PROTECTED_RUNTIME",
+      "beta": "DEFAULT",
+      "overhead": "LOW"
+    },
+    {
+      "id": "COLD_RUNTIME",
+      "beta": "SUPPORTED",
+      "overhead": "LOW"
+    },
+    {
+      "id": "ISOLATED_PARALLEL",
+      "beta": "P1",
+      "overhead": "MEDIUM"
+    },
+    {
+      "id": "ISOLATED_VM_RUNTIME",
+      "beta": "P2",
+      "overhead": "HIGH"
+    }
+  ]
+}

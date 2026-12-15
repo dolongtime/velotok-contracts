@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-11-02",
+  "policy": "latest-approved-stable-not-upstream-latest",
+  "components": [
+    {
+      "component": "XBoard Panel",
+      "version": "8e4864b",
+      "digest": "sha256:4ce9859d97ffae54edd36a04fb86de2076c80d5178bb4effa4460b0463de37b5",
+      "status": "CURRENT_PRODUCTION_BASELINE",
+      "notes": [
+        "Current deployed/frozen baseline per user context; approval scope must match actually used capabilities."
+      ]
+    },
+    {
+      "component": "XBoard Panel",
+      "version": "4f48e61",
+      "digest": "sha256:896e4926e0d7f18d223d58770590c74ab6f05ecb21f1b74ef5357ed20f44c676",
+      "status": "PUBLISHED_IMAGE_CANDIDATE",
+      "notes": [
+        "GHCR currently exposes 4f48e61 as latest published tagged image at verification time.",
+        "Published latest is not production approval; requires security/runtime/bridge/parity/rollback/soak gates."
+      ]
+    },
+    {
+      "component": "Xray Core",
+      "version": "26.10.21",
+      "digest": null,
+      "status": "CANDIDATE",
+      "notes": [
+        "Urgent security candidate; upstream package is marked pre-release at snapshot time. Promote only after VeloTok compatibility/soak."
+      ]
+    },
+    {
+      "component": "sing-box",
+      "version": "1.14.4",
+      "digest": "sha256:0788ffbddab2c68a99a2dd4780bbc50902f159af6f589df3ee74a8389d278279",
+      "status": "CANDIDATE",
+      "notes": [
+        "Stable upstream release; not required on initial Windows critical transport path."
+      ]
+    },
+    {
+      "component": "XBoard-Node",
+      "version": "PIN_AFTER_OBSERVED_DEPLOYMENT_AND_PARITY",
+      "digest": null,
+      "status": "COMPATIBILITY_TESTING",
+      "notes": [
+        "Do not infer production version from dev branch; capture observed image/commit/digest first. Initial critical-path kernel family is Xray."
+      ]
+    },
+    {
+      "component": "XBoard Panel Source",
+      "version": "e68fec5",
+      "digest": null,
+      "status": "SOURCE_SECURITY_CANDIDATE",
+      "notes": [
+        "Source commit fixes subscription-token authentication bypass and has parent 935522d. No production image approval is inferred from source commit existence."
+      ]
+    },
+    {
+      "component": "XBoard CVE-2026-39912",
+      "version": "1215115",
+      "digest": null,
+      "status": "SECURITY_FIX_REQUIRED",
+      "notes": [
+        "Magic-link token disclosure fix must be present in any approved source/image lineage."
+      ]
+    },
+    {
+      "component": "PHP Runtime",
+      "version": "branch-security-floor",
+      "digest": null,
+      "status": "SECURITY_GATE",
+      "notes": [
+        "CVE-2026-109618/109619 security floors: 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 or newer supported patch release. Runtime version is part of approval, not merely XBoard application commit."
+      ]
+    }
+  ]
+}

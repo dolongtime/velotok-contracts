@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Egress Change Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_slot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "REGION_CHANGE",
+        "FIRST_24H_REPLACEMENT",
+        "MANUAL_SAME_REGION",
+        "FULFILLMENT_FAILURE",
+        "PROVIDER_FORCED"
+      ]
+    },
+    "from_region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_by": {
+      "enum": [
+        "USER",
+        "SYSTEM",
+        "ADMIN",
+        "PROVIDER"
+      ]
+    },
+    "state": {
+      "enum": [
+        "REQUESTED",
+        "POLICY_CHECK",
+        "ALLOCATING",
+        "VERIFYING",
+        "COMMITTING",
+        "COMMITTED",
+        "REJECTED",
+        "FAILED"
+      ]
+    },
+    "consumes_entitlement": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "runtime_slot_ref",
+    "kind",
+    "requested_by",
+    "state",
+    "consumes_entitlement",
+    "created_at",
+    "evidence_refs"
+  ]
+}

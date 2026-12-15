@@ -1,0 +1,6 @@
+{
+  "writable_shared_folder_is_isolation": false,
+  "parallel_requires_worktree_or_managed_clone": true,
+  "reset_rebuild_preserve_project_by_default": true,
+  "ownership_manifest_required_for_deletion": true
+}

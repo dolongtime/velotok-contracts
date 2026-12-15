@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Context Assembly Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_root",
+    "source_hashes",
+    "resolution_order",
+    "excluded_sources",
+    "final_context_hash"
+  ],
+  "properties": {
+    "project_root": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "array",
+      "items": {}
+    },
+    "rules": {
+      "type": "array",
+      "items": {}
+    },
+    "skills": {
+      "type": "array",
+      "items": {}
+    },
+    "mcp_definitions": {
+      "type": "array",
+      "items": {}
+    },
+    "runtime_policy": {
+      "type": "array",
+      "items": {}
+    },
+    "source_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "resolution_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "excluded_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "reason"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_context_hash": {
+      "type": "string"
+    }
+  }
+}

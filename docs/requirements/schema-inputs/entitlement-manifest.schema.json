@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CCMFC Entitlement Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subscription_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_runtime_slots": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_registered_devices": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "allowed_regions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "managed_egress_enabled": {
+      "type": "boolean"
+    },
+    "full_device_protection_allowed": {
+      "type": "boolean"
+    },
+    "delegation_fabric_allowed": {
+      "type": "boolean"
+    },
+    "ai_feature_policy": {
+      "type": "object"
+    },
+    "issued_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expires_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "subject_ref",
+    "plan_id",
+    "subscription_id",
+    "generation",
+    "max_runtime_slots",
+    "max_registered_devices",
+    "allowed_regions",
+    "issued_at",
+    "expires_at",
+    "signature"
+  ]
+}

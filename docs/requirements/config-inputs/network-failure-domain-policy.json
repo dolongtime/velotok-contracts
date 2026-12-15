@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "network-path-assurance-v1",
+  "default_mode": "fail_closed",
+  "dimensions": [
+    "source_network",
+    "source_public_ip_state",
+    "address_family",
+    "transport",
+    "relay_provider",
+    "relay_asn",
+    "edge",
+    "control_plane",
+    "egress_endpoint"
+  ],
+  "states": [
+    "UNKNOWN",
+    "HEALTHY",
+    "DEGRADED",
+    "FAILED",
+    "QUARANTINED"
+  ],
+  "on_managed_path_loss": [
+    "block_target_egress_immediately",
+    "preserve_control_plane",
+    "mark_runtime_network_blocked",
+    "prepare_candidate_path",
+    "verify_candidate",
+    "resume_only_after_ready_contract"
+  ],
+  "silent_failover": false
+}

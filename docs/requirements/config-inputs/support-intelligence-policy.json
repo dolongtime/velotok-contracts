@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "owner": "velotok-portal",
+  "canonical_runtime_source": "Runtime Intelligence API/MCP",
+  "retrieval_order": [
+    "structured_facts",
+    "active_incidents",
+    "compatibility",
+    "full_text",
+    "semantic_vector"
+  ],
+  "autonomy_levels": {
+    "L0": "answer_only",
+    "L1": "runtime_aware_answer",
+    "L2": "suggest_repair",
+    "L3": "owned_reversible_repair_with_policy",
+    "L4": "human_escalation"
+  },
+  "never_expose": [
+    "credentials",
+    "provider_secrets",
+    "cross_tenant_data"
+  ],
+  "knowledge_promotion_requires": [
+    "verification",
+    "evidence_refs",
+    "source_hash",
+    "environment_scope"
+  ]
+}
