@@ -1,0 +1,261 @@
+{
+  "structural": [
+    {
+      "name": "timestamp ends with a newline",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a",
+        "subscription_id": "subscription-example-a",
+        "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION",
+        "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z",
+        "valid_until": "2030-01-16T12:00:00Z\n",
+        "slot_id": "slot-example-a",
+        "generation": 1
+      },
+      "expected_errors": [
+        {
+          "keyword": "pattern",
+          "instancePath": "/valid_until"
+        }
+      ]
+    },
+    {
+      "name": "leap second cannot be compared by the Portal clock",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a",
+        "subscription_id": "subscription-example-a",
+        "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION",
+        "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z",
+        "valid_until": "2030-06-30T23:59:60Z",
+        "slot_id": "slot-example-a",
+        "generation": 1
+      },
+      "expected_errors": [
+        {
+          "keyword": "pattern",
+          "instancePath": "/valid_until"
+        }
+      ]
+    },
+    {
+      "name": "sub-millisecond cutoff is unsupported",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a",
+        "subscription_id": "subscription-example-a",
+        "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION",
+        "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z",
+        "valid_until": "2030-01-16T12:00:00.0001Z",
+        "slot_id": "slot-example-a",
+        "generation": 1
+      },
+      "expected_errors": [
+        {
+          "keyword": "pattern",
+          "instancePath": "/valid_until"
+        }
+      ]
+    },
+    {
+      "name": "READY is not a RuntimeSlot status",
+      "schema": "runtime-slot",
+      "input": { "slot_id": "slot-example-a", "entitlement_id": "entitlement-example-a", "status": "READY", "generation": 1 },
+      "expected_errors": [{ "keyword": "enum", "instancePath": "/status" }]
+    },
+    {
+      "name": "Slot generation above the JavaScript safe integer limit",
+      "schema": "runtime-slot",
+      "input": { "slot_id": "slot-example-a", "entitlement_id": "entitlement-example-a", "status": "AVAILABLE", "generation": 9007199254740992 },
+      "expected_errors": [{ "keyword": "maximum", "instancePath": "/generation" }]
+    },
+    {
+      "name": "fractional Slot generation",
+      "schema": "runtime-slot",
+      "input": { "slot_id": "slot-example-a", "entitlement_id": "entitlement-example-a", "status": "AVAILABLE", "generation": 1.5 },
+      "expected_errors": [{ "keyword": "type", "instancePath": "/generation" }]
+    },
+    {
+      "name": "legacy order is not an authorization fact",
+      "schema": "subscription-slot-authorization",
+      "input": { "organization_id": "org-example-a", "order_id": "order-example-a", "status": "PAID" },
+      "expected_errors": [
+        { "keyword": "required", "instancePath": "" },
+        { "keyword": "additionalProperties", "instancePath": "" }
+      ]
+    },
+    {
+      "name": "legacy source cannot masquerade as the current model",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "LEGACY_ORDER", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_errors": [{ "keyword": "const", "instancePath": "/source" }]
+    },
+    {
+      "name": "unknown subscription lifecycle state",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "UNKNOWN",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_errors": [{ "keyword": "enum", "instancePath": "/subscription_state" }]
+    },
+    {
+      "name": "missing assigned slot identifier",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "generation": 1
+      },
+      "expected_errors": [{ "keyword": "required", "instancePath": "" }]
+    },
+    {
+      "name": "unknown client-supplied ready field",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1, "ready": true
+      },
+      "expected_errors": [{ "keyword": "additionalProperties", "instancePath": "" }]
+    },
+    {
+      "name": "valid_from without a timezone",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_errors": [{ "keyword": "pattern", "instancePath": "/valid_from" }]
+    },
+    {
+      "name": "valid_until with a non-UTC offset",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T13:00:00+01:00",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_errors": [{ "keyword": "pattern", "instancePath": "/valid_until" }]
+    },
+    {
+      "name": "impossible calendar date in valid_until",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-02-30T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_errors": [{ "keyword": "format", "instancePath": "/valid_until" }]
+    },
+    {
+      "name": "assignment generation above the JavaScript safe integer limit",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 9007199254740992
+      },
+      "expected_errors": [{ "keyword": "maximum", "instancePath": "/generation" }]
+    },
+    {
+      "name": "fractional assignment generation",
+      "schema": "subscription-slot-authorization",
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1.5
+      },
+      "expected_errors": [{ "keyword": "type", "instancePath": "/generation" }]
+    }
+  ],
+  "semantic": [
+    {
+      "name": "current organization does not own the authorization",
+      "context": { "organization_id": "org-example-b", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "ORGANIZATION_MISMATCH"
+    },
+    {
+      "name": "cutoff instant is excluded",
+      "context": { "organization_id": "org-example-a", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-14T12:00:00Z", "valid_until": "2030-01-15T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "AT_OR_AFTER_VALID_UNTIL"
+    },
+    {
+      "name": "validity starts in the future",
+      "context": { "organization_id": "org-example-a", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T13:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "BEFORE_VALID_FROM"
+    },
+    {
+      "name": "validity window is reversed",
+      "context": { "organization_id": "org-example-a", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-16T12:00:00Z", "valid_until": "2030-01-14T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "INVALID_VALIDITY_WINDOW"
+    },
+    {
+      "name": "validity window has zero duration",
+      "context": { "organization_id": "org-example-a", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "ACTIVE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-15T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "INVALID_VALIDITY_WINDOW"
+    },
+    {
+      "name": "GRACE is a recognized state but cannot authorize initial projection",
+      "context": { "organization_id": "org-example-a", "now": "2030-01-15T12:00:00Z" },
+      "input": {
+        "organization_id": "org-example-a", "subscription_id": "subscription-example-a", "entitlement_id": "entitlement-example-a",
+        "source": "RUNTIME_SLOT_SUBSCRIPTION", "subscription_state": "GRACE",
+        "valid_from": "2030-01-15T12:00:00Z", "valid_until": "2030-01-16T12:00:00Z",
+        "slot_id": "slot-example-a", "generation": 1
+      },
+      "expected_rejection": "SUBSCRIPTION_NOT_ACTIVE"
+    }
+  ]
+}

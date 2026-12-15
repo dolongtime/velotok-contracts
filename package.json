@@ -1,0 +1,20 @@
+{
+  "name": "velotok-contracts",
+  "version": "0.1.0",
+  "types": "./generated/typescript/index.d.ts",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-types.mjs",
+    "test": "node --test tests/portal-slot-contract.test.mjs",
+    "check": "node scripts/generate-types.mjs --check && npm test && tsc --target ES2022 --strict --skipLibCheck false --noEmit generated/typescript/index.d.ts"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "5.9.3"
+  }
+}
